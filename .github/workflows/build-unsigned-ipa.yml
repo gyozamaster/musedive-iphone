@@ -1,0 +1,33 @@
+name: Build unsigned IPA
+on:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: xcode-27
+    steps:
+      - uses: actions/checkout@v4
+      - name: Show Xcode
+        run: xcodebuild -version
+      - name: Fetch muse_pixel.c
+        run: bash Scripts/fetch-muse-pixel.sh
+      - name: Build (unsigned)
+        run: |
+          xcodebuild -project AdvPilot.xcodeproj -scheme AdvPilot \
+            -configuration Release -destination 'generic/platform=iOS' \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" DEVELOPMENT_TEAM="" \
+            build
+      - name: Package IPA
+        run: |
+          APP=$(find build -name 'AdvPilot.app' -path '*Release-iphoneos*' | head -1)
+          echo "app: $APP"
+          ls "$APP/PlugIns" || true
+          mkdir -p Payload
+          cp -R "$APP" Payload/
+          zip -qry MuseDive-unsigned.ipa Payload
+          ls -lh MuseDive-unsigned.ipa
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MuseDive-unsigned-ipa
+          path: MuseDive-unsigned.ipa

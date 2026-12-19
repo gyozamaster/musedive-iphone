@@ -46,9 +46,7 @@ final class PilotSession: ObservableObject {
     // An audio intent can run before SwiftUI creates a scene.
     static let shared = PilotSession()
     let clock = HostClock()
-    @Published private(set) var phase = Phase.idle {
-        didSet { HiyoIconSwitcher.phaseChanged(from: oldValue, to: phase) }
-    }
+    @Published private(set) var phase = Phase.idle
     @Published private(set) var note = String(localized: "Press “Prepare and wait”: MuseDive connects the board, shares the screen and lines up the pointer, then waits for Muse.") { didSet { noteIsProblem = false } }
     @Published private(set) var noteIsProblem = false
     @Published private(set) var calibration: PointerCalibration?
@@ -94,8 +92,6 @@ final class PilotSession: ObservableObject {
     init() {
         defer { Self.current = self }
         IntentTrace.note("session started")
-        // A previous run may have been killed mid-state; settle the icon back to idle's.
-        HiyoIconSwitcher.phaseChanged(from: .ready, to: .idle)
         // The board repeats its state every two seconds; only a connection or a capture that was up and went away counts.
         link.$hid.removeDuplicates().dropFirst().sink { [weak self] connected in
             if !connected {

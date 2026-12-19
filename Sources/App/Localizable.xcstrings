@@ -6,7 +6,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ だけでは設定しきれませんでした。残りの手順は「はじめの設定」に出ています。"
+            "value": "%@ だけでは設定しきれんかった。残りの手順は「はじめの設定」に出とるよ。"
           }
         }
       }
@@ -16,7 +16,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ は設定を始められませんでした。ボード・画面の共有・ポインタのどれかが整っていません。"
+            "value": "%@ は設定を始められんかった。ボード・画面の共有・ポインタのどれかが整っとらんよ。"
           }
         }
       }
@@ -26,7 +26,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ はほかの作業中です。先に最初の画面で「止める」を押してください。"
+            "value": "%@ はほかの作業中だよ。先に最初の画面で「止める」を押してね。"
           }
         }
       }
@@ -36,7 +36,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ が iPhone を設定しています"
+            "value": "%@ が iPhone を設定しとるよ"
           }
         }
       }
@@ -46,7 +46,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ は、Muse がこの iPhone を見て操作するための道具です。済んだものから ✓ が付きます。"
+            "value": "%@ は、ひよちゃんがこの iPhone を見て操作するための道具だよ。済んだものから ✓ が付くよ。"
           }
         }
       }
@@ -56,7 +56,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ が画面に出ていないので、ポインタを合わせられませんでした"
+            "value": "%@ が画面に出ていないので、ポインタを合わせられんかった"
           }
         }
       }
@@ -66,7 +66,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ を開いたので、動いていた手順を止めました"
+            "value": "%@ を開いたので、動いていた手順を止めたよ"
           }
         }
       }
@@ -76,7 +76,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$@。%2$@（丸ボタンでやめられます）"
+            "value": "%1$@。%2$@（丸ボタンでやめられるよ）"
           }
         }
       }
@@ -96,7 +96,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "言い換えは 4 つまでです"
+            "value": "言い換えは 4 つまでだよ"
           }
         }
       }
@@ -116,7 +116,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "通話が始まりました。すぐに切断を求めましたが、終了の確認は取れませんでした。"
+            "value": "通話が始まったよ。すぐに切断を求めたけど、終了の確認は取れんかった。"
           }
         }
       }
@@ -126,7 +126,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "ほかの端末で Muse と通話中だと、その通話は切れます。声や画面は送らず、通話が始まったらすぐに切ります。"
+            "value": "ほかの端末で ひよちゃんと通話中だと、その通話は切れるよ。声や画面は送らず、通話が始まったらすぐに切るよ。"
           }
         }
       }
@@ -136,7 +136,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "ほかの端末で Muse と通話中だと、その通話は切れます。確かめますか？"
+            "value": "ほかの端末で ひよちゃんと通話中だと、その通話は切れるよ。確かめてみる？"
           }
         }
       }
@@ -146,7 +146,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "自動ロックを長めにすると、待っている間に画面がロックされず、共有が止まりません"
+            "value": "自動ロックを長めにすると、待っとる間に画面がロックされず、共有が止まらんよ"
           }
         }
       }
@@ -166,7 +166,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "準備がまだなら先に済ませてから、ボードが赤い四角の真ん中を 1 回だけ押します。届くと緑に変わります。"
+            "value": "準備がまだなら先に済ませてから、ボードが赤い四角の真ん中を 1 回だけ押すよ。届くと緑に変わるよ。"
           }
         }
       }
@@ -196,7 +196,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "通話を確認中です。"
+            "value": "通話を確認中だよ。"
           }
         }
       }
@@ -216,7 +216,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "画面の共有と Muse の待機も止めます"
+            "value": "画面の共有と ひよちゃんの待機も止めるよ"
           }
         }
       }
@@ -226,7 +226,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "MuseDive のファームを入れた ESP32 ボード（Cardputer・スタックチャンなど）が Muse の手になり、ポインタを動かして文字を打ちます。電源を入れて、%@ で選んでください。一度つながると ✓ が付きます。"
+            "value": "MuseDive のファームを入れた ESP32 ボード（Cardputer・スタックチャンなど）が ひよちゃんの手になり、ポインタを動かして文字を打つよ。電源を入れて、%@ で選んでね。一度つながると ✓ が付くよ。"
           }
         }
       }
@@ -236,7 +236,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "答えました"
+            "value": "答えたよ"
           }
         }
       }
@@ -246,7 +246,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "答えています"
+            "value": "答えとるよ"
           }
         }
       }
@@ -256,7 +256,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "同じ Muse に話しかけられる人は、ほかの端末（Muse アプリやスタックチャン）からでもこの iPhone を操作できます。"
+            "value": "同じ ひよちゃんに話しかけられる人は、ほかの端末（Muse アプリやスタックチャン）からでもこの iPhone を操作できるよ。"
           }
         }
       }
@@ -266,7 +266,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "アプリに戻りました。ホーム画面やほかのアプリへ移ると、またアバターが出ます"
+            "value": "アプリに戻ったよ。ホーム画面やほかのアプリへ移ると、またアバターが出るよ"
           }
         }
       }
@@ -286,7 +286,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bluetooth が切断されました"
+            "value": "Bluetooth が切断されたよ"
           }
         }
       }
@@ -306,7 +306,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "もう一度アバターを出しています"
+            "value": "もう一度アバターを出しとるよ"
           }
         }
       }
@@ -326,7 +326,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "使えます。通話が始まったので、すぐに切りました。"
+            "value": "使えるよ。通話が始まったので、すぐに切ったよ。"
           }
         }
       }
@@ -336,7 +336,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Muse に接続できません: %@"
+            "value": "ひよちゃんにつなげんかった: %@"
           }
         }
       }
@@ -346,7 +346,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Muse VM に接続できません（再試行待ち）"
+            "value": "Muse VM に接続できんよ（再試行待ち）"
           }
         }
       }
@@ -356,7 +356,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "ボードに接続できません。電源と、iPhone の Bluetooth 設定での接続を確認してください"
+            "value": "ボードに接続できんよ。電源と、iPhone の Bluetooth 設定での接続を確かめてね"
           }
         }
       }
@@ -366,7 +366,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "画面サイズを取得できません"
+            "value": "画面サイズを取得できんよ"
           }
         }
       }
@@ -376,7 +376,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "ペアリングできません: %@"
+            "value": "ペアリングできんよ: %@"
           }
         }
       }
@@ -386,7 +386,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "ボードの通信設定を読み取れません"
+            "value": "ボードの通信設定を読み取れんよ"
           }
         }
       }
@@ -396,7 +396,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "手順を読み取れません"
+            "value": "手順を読み取れんよ"
           }
         }
       }
@@ -406,7 +406,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "キーを保存できません"
+            "value": "キーを保存できんよ"
           }
         }
       }
@@ -416,7 +416,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "結果を送れません"
+            "value": "結果を送れんよ"
           }
         }
       }
@@ -426,7 +426,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "声を送れません"
+            "value": "声を送れんよ"
           }
         }
       }
@@ -436,7 +436,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "返事の受け取りを始められません"
+            "value": "返事の受け取りを始められんよ"
           }
         }
       }
@@ -446,7 +446,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "画面の共有を始められません: %@"
+            "value": "画面の共有を始められんよ: %@"
           }
         }
       }
@@ -486,7 +486,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Muse の通話が使えるか確かめる"
+            "value": "ひよちゃんの通話が使えるか確かめる"
           }
         }
       }
@@ -506,7 +506,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "ポインタが見えるか確かめています"
+            "value": "ポインタが見えるか確かめとるよ"
           }
         }
       }
@@ -546,7 +546,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "クリックが届きません。%@ がオンか確かめてください"
+            "value": "クリックが届かんよ。%@ がオンか確かめてね"
           }
         }
       }
@@ -556,7 +556,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ に戻っています"
+            "value": "%@ に戻っとるよ"
           }
         }
       }
@@ -576,7 +576,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Muse とつなぐ"
+            "value": "ひよちゃんとつなぐ"
           }
         }
       }
@@ -586,7 +586,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "先に Muse と連携してください。"
+            "value": "先に ひよちゃんと連携してね。"
           }
         }
       }
@@ -596,7 +596,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bluetooth マウスを接続してください — %@"
+            "value": "Bluetooth マウスを接続してね — %@"
           }
         }
       }
@@ -616,7 +616,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "つながっています"
+            "value": "つながっとるよ"
           }
         }
       }
@@ -626,7 +626,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Muse に接続済み（指示待ち）"
+            "value": "ひよちゃんとつながっとるよ（指示待ち）"
           }
         }
       }
@@ -646,7 +646,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "接続済み。iPhone 側で Bluetooth マウスをペアリングしてください — %@"
+            "value": "接続済み。iPhone 側で Bluetooth マウスをペアリングしてね — %@"
           }
         }
       }
@@ -666,7 +666,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Muse とつないでいます"
+            "value": "ひよちゃんとつないどるよ"
           }
         }
       }
@@ -676,7 +676,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Muse に接続中 (%@)..."
+            "value": "ひよちゃんに接続中 (%@)..."
           }
         }
       }
@@ -686,7 +686,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "ボードとつないでいます"
+            "value": "ボードとつないでいるよ"
           }
         }
       }
@@ -696,7 +696,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "ボードへの接続が時間切れになりました"
+            "value": "ボードへの接続が時間切れになったよ"
           }
         }
       }
@@ -716,7 +716,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "待機中と会話中だけつながります"
+            "value": "待機中と会話中だけつながるよ"
           }
         }
       }
@@ -726,7 +726,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "会話をやめました"
+            "value": "会話をやめたよ"
           }
         }
       }
@@ -736,7 +736,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "できませんでした（手順 %lld）"
+            "value": "できんかった（手順 %lld）"
           }
         }
       }
@@ -746,7 +746,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "検索を開けませんでした"
+            "value": "検索を開けんかった"
           }
         }
       }
@@ -756,7 +756,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "声が聞き取れませんでした。もう一度どうぞ"
+            "value": "声が聞き取れんかった。もう一度どうぞ"
           }
         }
       }
@@ -766,7 +766,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "アプリが開いたことを確認できません"
+            "value": "アプリが開いたことを確認できんよ"
           }
         }
       }
@@ -776,7 +776,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "結果の画面を確認できません"
+            "value": "結果の画面を確認できんよ"
           }
         }
       }
@@ -786,7 +786,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Muse に接続できませんでした。"
+            "value": "ひよちゃんにつなげんかった。"
           }
         }
       }
@@ -796,7 +796,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "ボードに接続できませんでした"
+            "value": "ボードに接続できんかった"
           }
         }
       }
@@ -806,7 +806,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "できませんでした"
+            "value": "できんかった"
           }
         }
       }
@@ -816,7 +816,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "ホーム画面に戻れませんでした"
+            "value": "ホーム画面に戻れんかった"
           }
         }
       }
@@ -826,7 +826,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "マイクを開けませんでした"
+            "value": "マイクを開けんかった"
           }
         }
       }
@@ -836,7 +836,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "マイクを開けませんでした。%@ を開くと戻ります"
+            "value": "マイクを開けんかった。%@ を開くと戻るよ"
           }
         }
       }
@@ -846,7 +846,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "準備できませんでした（理由は下に出ています）"
+            "value": "準備できんかった（理由は下に出とるよ）"
           }
         }
       }
@@ -856,7 +856,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "準備できませんでした: %@"
+            "value": "準備できんかった: %@"
           }
         }
       }
@@ -866,7 +866,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "キーチェーンへ保存できませんでした"
+            "value": "キーチェーンへ保存できんかった"
           }
         }
       }
@@ -876,7 +876,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "連携サービスへ結果を返せませんでした"
+            "value": "連携サービスへ結果を返せんかった"
           }
         }
       }
@@ -886,7 +886,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "アバターを出せませんでした: %@"
+            "value": "アバターを出せんかった: %@"
           }
         }
       }
@@ -896,7 +896,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "開始できませんでした"
+            "value": "開始できんかった"
           }
         }
       }
@@ -946,7 +946,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "切断 (%@)・再接続します..."
+            "value": "切断 (%@)・再接続するよ..."
           }
         }
       }
@@ -976,7 +976,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "終了しました"
+            "value": "おわったよ"
           }
         }
       }
@@ -986,7 +986,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "先にボードをつなぎ、AssistiveTouch をオンにしてください（01・02）。"
+            "value": "先にボードをつなぎ、AssistiveTouch をオンにしてね（01・02）。"
           }
         }
       }
@@ -996,7 +996,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "浮かんでいます。窓をタップして ⏸ を押すと話しかけ、もう一度押すと送ります。窓は画面の端へ寄せると隠れます"
+            "value": "浮かんでいるよ。窓をタップして ⏸ を押すと話しかけ、もう一度押すと送るよ。窓は画面の端へ寄せると隠れるよ"
           }
         }
       }
@@ -1016,7 +1016,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "文字を貼るアプリ（メモ・LINE など）ごとに、%@ を「許可」にします。"
+            "value": "文字を貼るアプリ（メモ・LINE など）ごとに、%@ を「許可」にするよ。"
           }
         }
       }
@@ -1026,7 +1026,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "準備中"
+            "value": "準備中だよ"
           }
         }
       }
@@ -1036,7 +1036,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "画面の共有を用意しています"
+            "value": "画面の共有を用意しとるよ"
           }
         }
       }
@@ -1076,7 +1076,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "停止中"
+            "value": "お休み中"
           }
         }
       }
@@ -1086,7 +1086,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "ポインタがずれる時は「ポインタを合わせ直す」を押します"
+            "value": "ポインタがずれる時は「ポインタを合わせ直す」を押すよ"
           }
         }
       }
@@ -1096,7 +1096,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "シートが残ったら、シートの外をタップしてください"
+            "value": "シートが残ったら、シートの外をタップしてね"
           }
         }
       }
@@ -1126,7 +1126,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$@ で %2$@ をオンにし、続けて「フルアクセスを許可」をオンにして許可します。"
+            "value": "%1$@ で %2$@ をオンにし、続けて「フルアクセスを許可」をオンにして許可するよ。"
           }
         }
       }
@@ -1136,7 +1136,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "ショートカット App で ライブラリ › App › %1$@ を開きます（下のショートカットのボタンでそこへ移れます）。「%2$@」タイルの名前ではなくアイコンを長押しして、「新規ショートカット」を選びます。または ＋ を押し、「Muse」で検索して「%3$@」を追加します。"
+            "value": "ショートカット App で ライブラリ › App › %1$@ を開くよ（下のショートカットのボタンでそこへ移れるよ）。「%2$@」タイルの名前ではなくアイコンを長押しして、「新規ショートカット」を選ぶよ。または ＋ を押し、「ひよちゃん」で検索して「%3$@」を追加するよ。"
           }
         }
       }
@@ -1146,7 +1146,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "コントロールセンターにも置けます。「ショートカットを実行」を追加して、同じショートカットを選びます。"
+            "value": "コントロールセンターにも置けるよ。「ショートカットを実行」を追加して、同じショートカットを選ぶよ。"
           }
         }
       }
@@ -1156,7 +1156,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "届きました"
+            "value": "届いたよ"
           }
         }
       }
@@ -1166,7 +1166,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "安全のため実行しない操作が含まれています"
+            "value": "安全のため実行しない操作が含まれとるよ"
           }
         }
       }
@@ -1176,7 +1176,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "キーボードで打てない文字が含まれています"
+            "value": "キーボードで打てない文字が含まれとるよ"
           }
         }
       }
@@ -1196,7 +1196,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "できました（画面で確認済み）"
+            "value": "できたよ（画面で確認済み）"
           }
         }
       }
@@ -1206,7 +1206,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$@ はオン、%2$@ はオフにします"
+            "value": "%1$@ はオン、%2$@ はオフにするよ"
           }
         }
       }
@@ -1216,7 +1216,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ を開いたまま試してください"
+            "value": "%@ を開いたまま試してみてね"
           }
         }
       }
@@ -1296,7 +1296,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "合っています"
+            "value": "合っとるよ"
           }
         }
       }
@@ -1306,7 +1306,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "ポインタを合わせています"
+            "value": "ポインタを合わせとるよ"
           }
         }
       }
@@ -1316,7 +1316,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "ポインタを合わせています\n画面に触れずに、少しお待ちください"
+            "value": "ポインタを合わせとるよ\n画面に触れずに、少し待っとってね"
           }
         }
       }
@@ -1326,7 +1326,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "ポインタ合わせにはボードが要ります"
+            "value": "ポインタ合わせにはボードが要るよ"
           }
         }
       }
@@ -1336,7 +1336,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "シートを閉じると、ポインタ合わせを始めます"
+            "value": "シートを閉じると、ポインタ合わせを始めるよ"
           }
         }
       }
@@ -1346,7 +1346,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "ポインタを合わせています。画面に触れずにお待ちください"
+            "value": "ポインタを合わせとるよ。画面に触れずに待っとってね"
           }
         }
       }
@@ -1416,7 +1416,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "聞いてるよ（⏸ で送る）"
+            "value": "聞いとるよ（⏸ で送る）"
           }
         }
       }
@@ -1426,7 +1426,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "ライブアクティビティがオフです"
+            "value": "ライブアクティビティがオフだよ"
           }
         }
       }
@@ -1446,7 +1446,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bluetooth でボードを探しています"
+            "value": "Bluetooth でボードを探しとるよ"
           }
         }
       }
@@ -1486,7 +1486,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Muse"
+            "value": "ひよちゃん"
           }
         }
       }
@@ -1496,7 +1496,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Muse が答えました"
+            "value": "答えたよ"
           }
         }
       }
@@ -1506,7 +1506,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Muse の操作: %@"
+            "value": "ひよちゃんの操作: %@"
           }
         }
       }
@@ -1516,7 +1516,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Muse は送信や購入のボタンも押せます。それを自動で止める仕組みはありません。"
+            "value": "ひよちゃんは送信や購入のボタンも押せるよ。それを自動で止める仕組みはないよ。"
           }
         }
       }
@@ -1526,7 +1526,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Muse がこの iPhone の画面を見て、操作できます。使い終わったら「止める」を押してください"
+            "value": "ひよちゃんがこの iPhone の画面を見て、操作できるよ。使い終わったら「止める」を押してね"
           }
         }
       }
@@ -1536,7 +1536,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Muse が受け取りませんでした（%lld）"
+            "value": "ひよちゃんが受け取りんかった（%lld）"
           }
         }
       }
@@ -1546,7 +1546,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Muse から通話の返事がありませんでした。"
+            "value": "ひよちゃんが通話に出んかった。"
           }
         }
       }
@@ -1556,7 +1556,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Muse が通話を受け付けませんでした（%lld%@）。"
+            "value": "ひよちゃんが通話を受け付けんかった（%lld%@）。"
           }
         }
       }
@@ -1566,7 +1566,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Muse の操作がおわりました"
+            "value": "おわったよ🧡"
           }
         }
       }
@@ -1576,7 +1576,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "話しかけた声を受け取り、この iPhone で何をするかを決める相手です。"
+            "value": "話しかけた声を受け取り、この iPhone で何をするかを決める相手だよ。"
           }
         }
       }
@@ -1586,7 +1586,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Muse とまだつないでいません"
+            "value": "ひよちゃんとまだつないでないよ"
           }
         }
       }
@@ -1596,7 +1596,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Muse とまだつないでいません。くわしく › Muse とつなぐ から設定してください"
+            "value": "ひよちゃんとまだつないでおらんよ。くわしく › ひよちゃんとつなぐ から設定してね"
           }
         }
       }
@@ -1606,7 +1606,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Muse から拒否されました（再試行待ち）"
+            "value": "ひよちゃんから拒否されたよ（再試行待ち）"
           }
         }
       }
@@ -1616,7 +1616,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Muse 側からデバイスが解除されました"
+            "value": "ひよちゃん側からデバイスが解除されたよ"
           }
         }
       }
@@ -1626,7 +1626,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Muse の側では、この iPhone は「%@」という名前で見えます。"
+            "value": "ひよちゃんの側では、この iPhone は「%@」という名前で見えるよ。"
           }
         }
       }
@@ -1636,7 +1636,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Muse が日本語を打つ時に、アプリを行き来しないで済みます。%1$@ で %2$@ と「フルアクセスを許可」をオンにしてください。%3$@一度使うと ✓ が付きます。"
+            "value": "ひよちゃんが日本語を打つ時に、アプリを行き来しないで済みるよ。%1$@ で %2$@ と「フルアクセスを許可」をオンにしてね。%3$@一度使うと ✓ が付くよ。"
           }
         }
       }
@@ -1646,7 +1646,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Muse が通話を断りました（reset_%lld）。"
+            "value": "ひよちゃんが通話を断ったよ（reset_%lld）。"
           }
         }
       }
@@ -1656,7 +1656,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Muse の操作が止まりました"
+            "value": "ひよちゃんの操作が止まったよ"
           }
         }
       }
@@ -1666,7 +1666,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Muse「%@」"
+            "value": "ひよちゃん「%@」"
           }
         }
       }
@@ -1676,7 +1676,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Muse から応答がありません"
+            "value": "ひよちゃんから返事がないよ"
           }
         }
       }
@@ -1686,7 +1686,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "ボードから返事がありませんでした"
+            "value": "ボードから返事がなかった"
           }
         }
       }
@@ -1696,7 +1696,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "ボードから返事がありませんでした: %@"
+            "value": "ボードから返事がなかった: %@"
           }
         }
       }
@@ -1706,7 +1706,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "未接続"
+            "value": "ボード未接続"
           }
         }
       }
@@ -1716,7 +1716,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "ボードが見つかりません。電源とファームを確かめてください"
+            "value": "ボードが見つからんよ。電源とファームを確かめてね"
           }
         }
       }
@@ -1726,7 +1726,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "連携先が設定されていません"
+            "value": "連携先が設定されておらんよ"
           }
         }
       }
@@ -1746,7 +1746,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Muse から返事がありませんでした（作業は続いているかもしれません）"
+            "value": "ひよちゃんから返事がなかった（作業は続いとるかもしれん）"
           }
         }
       }
@@ -1756,7 +1756,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "共有が始まった合図がありません"
+            "value": "共有が始まった合図がないよ"
           }
         }
       }
@@ -1766,7 +1766,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "最後の操作の結果を確かめる手順（SEE）がありません"
+            "value": "最後の操作の結果を確かめる手順（SEE）がないよ"
           }
         }
       }
@@ -1776,7 +1776,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "まだ使えません（Muse が通話を受け付けていません。404%@）。音声メッセージの会話はこれまでどおり使えます。"
+            "value": "まだ使えんよ（ひよちゃんが通話を受け付けておらんよ。404%@）。音声メッセージの会話はこれまでどおり使えるよ。"
           }
         }
       }
@@ -1786,7 +1786,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "つながっていません"
+            "value": "つながってないよ"
           }
         }
       }
@@ -1796,7 +1796,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Muse に接続していません"
+            "value": "ひよちゃんに接続しておらんよ"
           }
         }
       }
@@ -1806,7 +1806,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "まだつないでいません"
+            "value": "まだつないでおらんよ"
           }
         }
       }
@@ -1816,7 +1816,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "まだです"
+            "value": "まだだよ"
           }
         }
       }
@@ -1846,7 +1846,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "ポインタの位置を確認できないため押しませんでした"
+            "value": "ポインタの位置を確認できないため押せんかった"
           }
         }
       }
@@ -1856,7 +1856,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "押す直前に画面が変わったため押しませんでした"
+            "value": "押す直前に画面が変わったため押せんかった"
           }
         }
       }
@@ -1876,7 +1876,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "実行しませんでした: %@"
+            "value": "実行せんかった: %@"
           }
         }
       }
@@ -1896,7 +1896,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "共有していません"
+            "value": "共有してないよ"
           }
         }
       }
@@ -1906,7 +1906,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "まだ使っていません"
+            "value": "まだ使っておらんよ"
           }
         }
       }
@@ -1916,7 +1916,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "まだありません"
+            "value": "まだ何もないよ"
           }
         }
       }
@@ -1926,7 +1926,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "iPhone では、AssistiveTouch がオンの時だけボードのポインタが動きます。%1$@ をオンにし、同じ画面の「%2$@」はオフのままにしてください。クリックテストが成功するか、Muse の操作でポインタが動くと ✓ が付きます。"
+            "value": "iPhone では、AssistiveTouch がオンの時だけボードのポインタが動きるよ。%1$@ をオンにし、同じ画面の「%2$@」はオフのままにしてね。クリックテストが成功するか、ひよちゃんの操作でポインタが動くと ✓ が付くよ。"
           }
         }
       }
@@ -1946,7 +1946,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "解除すると、連携情報をもう一度取り込むまで Muse から使えません"
+            "value": "解除すると、連携情報をもう一度取り込むまで ひよちゃんから使えんよ"
           }
         }
       }
@@ -1956,7 +1956,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "解除すると、もう一度つなぎ直す必要があります"
+            "value": "解除すると、もう一度つなぎ直す必要があるよ"
           }
         }
       }
@@ -1976,7 +1976,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ を開いてください"
+            "value": "%@ を開いてね"
           }
         }
       }
@@ -2026,7 +2026,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "バッテリーの画面を開きます"
+            "value": "バッテリーの画面を開くよ"
           }
         }
       }
@@ -2046,7 +2046,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "時間切れ"
+            "value": "時間切れだよ"
           }
         }
       }
@@ -2056,7 +2056,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "先にペアリングしてください"
+            "value": "先にペアリングしてね"
           }
         }
       }
@@ -2066,7 +2066,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "ボードとのペアリングをやり直してください"
+            "value": "ボードとのペアリングをやり直してね"
           }
         }
       }
@@ -2126,7 +2126,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "画面に触れないでください。画面の共有を尋ねるシートが出たら「%@」を選んでください。"
+            "value": "画面に触らんでね。画面の共有を尋ねるシートが出たら「%@」を選んでね。"
           }
         }
       }
@@ -2146,7 +2146,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "準備が切れています。「準備し直す」を押してください"
+            "value": "準備が切れとるよ。「準備し直す」を押してね"
           }
         }
       }
@@ -2156,7 +2156,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "準備が切れました。もう一度押してください"
+            "value": "準備が切れたよ。もう一度押してね"
           }
         }
       }
@@ -2176,7 +2176,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "準備して待機する"
+            "value": "準備して待つよ"
           }
         }
       }
@@ -2186,7 +2186,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "準備から聞き取りまで続けて行います"
+            "value": "準備から聞き取りまで続けて行いるよ"
           }
         }
       }
@@ -2196,7 +2196,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "準備しています"
+            "value": "準備しとるよ"
           }
         }
       }
@@ -2206,7 +2206,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "準備に時間がかかっています。%@ を開いて確かめてください"
+            "value": "準備に時間がかかっとるよ。%@ を開いて確かめてね"
           }
         }
       }
@@ -2216,7 +2216,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "準備しています。終わるとアバターが出ます"
+            "value": "準備しとるよ。終わるとアバターが出るよ"
           }
         }
       }
@@ -2226,7 +2226,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "もう一度押すと会話をやめます"
+            "value": "もう一度押すと会話をやめるよ"
           }
         }
       }
@@ -2236,7 +2236,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "丸ボタンで話しかけます"
+            "value": "丸ボタンで話しかけるよ"
           }
         }
       }
@@ -2246,7 +2246,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "「%@」を押してください"
+            "value": "「%@」を押してね"
           }
         }
       }
@@ -2256,7 +2256,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "「準備して待機する」を押すと、ボードとつなぎ、画面を共有し、ポインタを合わせてから、Muse の指示を待ちます"
+            "value": "「準備して待つよ」を押すと、ボードとつなぎ、画面を共有し、ポインタを合わせてから、ひよちゃんの指示を待ちるよ"
           }
         }
       }
@@ -2296,7 +2296,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "準備できました"
+            "value": "準備できたよ"
           }
         }
       }
@@ -2306,7 +2306,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "使えます"
+            "value": "使えるよ"
           }
         }
       }
@@ -2316,7 +2316,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "準備できました。ホーム画面やほかのアプリへ移ると、アバターが出ます"
+            "value": "準備できたよ。ホーム画面やほかのアプリへ移ると、アバターが出るよ"
           }
         }
       }
@@ -2386,7 +2386,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "画面の共有が始まりませんでした。もう一度押してください"
+            "value": "画面の共有が始まらんかった。もう一度押してね"
           }
         }
       }
@@ -2396,7 +2396,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "画面の共有が終わりました: %@"
+            "value": "画面の共有が終わったよ: %@"
           }
         }
       }
@@ -2406,7 +2406,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "画面の共有を使えません。iOS と端末の制限を確かめてください"
+            "value": "画面の共有を使えんよ。iOS と端末の制限を確かめてね"
           }
         }
       }
@@ -2416,7 +2416,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "画面の共有は止まっています"
+            "value": "画面の共有は止まっとるよ"
           }
         }
       }
@@ -2426,7 +2426,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "画面の共有が止まりました"
+            "value": "画面の共有が止まったよ"
           }
         }
       }
@@ -2436,7 +2436,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "画面の共有は取り消されました"
+            "value": "画面の共有は取り消されたよ"
           }
         }
       }
@@ -2446,7 +2446,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "秒数は 0.2〜5 にしてください"
+            "value": "秒数は 0.2〜5 にしてね"
           }
         }
       }
@@ -2466,7 +2466,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "送っています"
+            "value": "送っとるよ"
           }
         }
       }
@@ -2486,7 +2486,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "連携サービスに結果を返しました（%@）"
+            "value": "連携サービスに結果を返したよ（%@）"
           }
         }
       }
@@ -2506,7 +2506,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "設定しました ✓"
+            "value": "設定したよ ✓"
           }
         }
       }
@@ -2536,7 +2536,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "共有対象は「%@」を選択してください"
+            "value": "共有対象は「%@」を選択してね"
           }
         }
       }
@@ -2546,7 +2546,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "共有しています"
+            "value": "共有しとるよ"
           }
         }
       }
@@ -2556,7 +2556,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "画面共有中（操作のたびに読み取った文字を、求められた時は画像も Muse へ送ります）"
+            "value": "画面共有中（操作のたびに読み取った文字を、求められた時は画像も ひよちゃんへ送るよ）"
           }
         }
       }
@@ -2566,7 +2566,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Muse のアバターを出す"
+            "value": "ひよちゃんのアバターを出す"
           }
         }
       }
@@ -2596,7 +2596,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Muse の顔を小窓で出します。出ている時は、小窓の ⏸ と同じ動きをします。"
+            "value": "ひよちゃんの顔を小窓で出すよ。出とる時は、小窓の ⏸ と同じ動きをするよ。"
           }
         }
       }
@@ -2606,7 +2606,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "認証を再取得します..."
+            "value": "認証を再取得するよ..."
           }
         }
       }
@@ -2616,7 +2616,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "見送りました"
+            "value": "見送ったよ"
           }
         }
       }
@@ -2626,7 +2626,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "話してください"
+            "value": "話してね🐥"
           }
         }
       }
@@ -2646,7 +2646,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "画面の共有を始めます。画面に触れずにお待ちください"
+            "value": "画面の共有を始めるよ。画面に触れずに待っとってね"
           }
         }
       }
@@ -2656,7 +2656,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "手順 %lld は実行しません（%@）"
+            "value": "手順 %lld は実行せんよ（%@）"
           }
         }
       }
@@ -2696,7 +2696,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "すべて止める"
+            "value": "全部止める"
           }
         }
       }
@@ -2716,7 +2716,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "途中で止めました"
+            "value": "途中で止めたよ"
           }
         }
       }
@@ -2726,7 +2726,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "止めました。画面の共有と Muse とのつながりも切りました"
+            "value": "止めたよ。画面の共有と ひよちゃんとのつながりも切ったよ"
           }
         }
       }
@@ -2736,7 +2736,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "中止しました: %@"
+            "value": "中止したよ: %@"
           }
         }
       }
@@ -2746,7 +2746,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "成功: クリックが届き、共有した画面でも赤から緑に変わったのを確かめました"
+            "value": "成功: クリックが届き、共有した画面でも赤から緑に変わったのを確かめたよ"
           }
         }
       }
@@ -2766,7 +2766,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Muse の指示を受ける"
+            "value": "ひよちゃんの指示を受ける"
           }
         }
       }
@@ -2806,7 +2806,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Muse に話しかける"
+            "value": "ひよちゃんに話しかける"
           }
         }
       }
@@ -2816,7 +2816,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "いま見ている画面のまま、Muse に話しかけます。画面の共有が止まっていれば、先に準備します。"
+            "value": "いま見とる画面のまま、ひよちゃんに話しかけるよ。画面の共有が止まっとれば、先に準備するよ。"
           }
         }
       }
@@ -2836,7 +2836,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "共有のシートの外をタップすると、アバターが出ます"
+            "value": "共有のシートの外をタップすると、アバターが出るよ"
           }
         }
       }
@@ -2846,7 +2846,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "文字は 1〜40 文字にしてください"
+            "value": "文字は 1〜40 文字にしてね"
           }
         }
       }
@@ -2856,7 +2856,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "キーボードで打てない時は、文字をクリップボードに入れて貼り付けます。その時、それまでのクリップボードの中身は消えます。"
+            "value": "キーボードで打てない時は、文字をクリップボードに入れて貼り付けるよ。その時、それまでのクリップボードの中身は消えるよ。"
           }
         }
       }
@@ -2866,7 +2866,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "指定の文字は押しません"
+            "value": "指定の文字は押せんよ"
           }
         }
       }
@@ -2876,7 +2876,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "ライブアクティビティを開始できません。%@ を確かめてください"
+            "value": "ライブアクティビティを開始できんよ。%@ を確かめてね"
           }
         }
       }
@@ -2886,7 +2886,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "ライブアクティビティを開始できませんでした。%@ を開き、顔に触れて話しかけてください"
+            "value": "ライブアクティビティを開始できんかった。%@ を開き、顔に触れて話しかけてね"
           }
         }
       }
@@ -2896,7 +2896,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "検索結果にアプリが見つかりません"
+            "value": "検索結果にアプリが見つからんよ"
           }
         }
       }
@@ -2906,7 +2906,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "ボードで押せませんでした"
+            "value": "ボードで押せんかった"
           }
         }
       }
@@ -2916,7 +2916,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "ボードとの接続が切れました"
+            "value": "ボードとの接続が切れたよ"
           }
         }
       }
@@ -2926,7 +2926,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "ボードに MuseDive 用のサービスがありません"
+            "value": "ボードに MuseDive 用のサービスがないよ"
           }
         }
       }
@@ -2946,7 +2946,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "ボードがつながっていません"
+            "value": "ボードがつながっておらんよ"
           }
         }
       }
@@ -2956,7 +2956,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "ボードで設定アプリのバッテリー画面を開いて、動きを確かめます。"
+            "value": "ボードで設定アプリのバッテリー画面を開いて、動きを確かめるよ。"
           }
         }
       }
@@ -2966,7 +2966,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "クリックは届きましたが、共有した画面では色の変化を確かめられませんでした"
+            "value": "クリックは届いたよが、共有した画面では色の変化を確かめられんかった"
           }
         }
       }
@@ -2976,7 +2976,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "クリックが赤い四角に届きませんでした。くわしく › ポインタを合わせ直す を試してください"
+            "value": "クリックが赤い四角に届きんかった。くわしく › ポインタを合わせ直す を試してみてね"
           }
         }
       }
@@ -2986,7 +2986,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "ここを押します"
+            "value": "ここを押すよ"
           }
         }
       }
@@ -2996,7 +2996,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "命令の後ろに対象が必要です"
+            "value": "命令の後ろに対象が必要だよ"
           }
         }
       }
@@ -3006,7 +3006,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mac の Scripts/muse-pair.sh で作った連携情報を、Scripts/device.sh muse-stage でこの iPhone に入れるのがいちばん簡単です。ここに JSON を貼り付けても取り込めます。"
+            "value": "Mac の Scripts/muse-pair.sh で作った連携情報を、Scripts/device.sh muse-stage でこの iPhone に入れるのがいちばん簡単だよ。ここに JSON を貼り付けても取り込めるよ。"
           }
         }
       }
@@ -3016,7 +3016,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "最初の行は ADVPILOT 1 にしてください"
+            "value": "最初の行は ADVPILOT 1 にしてね"
           }
         }
       }
@@ -3026,7 +3026,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "指定の文字が画面に見つかりません"
+            "value": "指定の文字が画面に見つからんよ"
           }
         }
       }
@@ -3036,7 +3036,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "指定の文字が複数あり、どれを押すか決められません"
+            "value": "指定の文字が複数あり、どれを押すか決められんよ"
           }
         }
       }
@@ -3046,7 +3046,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "キーボードの連携には認証がありません。待機中は、同じ iPhone のほかのアプリが、これから入力する文字を読めます。"
+            "value": "キーボードの連携には認証がないよ。待機中は、同じ iPhone のほかのアプリが、これから入力する文字を読めるよ。"
           }
         }
       }
@@ -3056,7 +3056,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "最後の行は END にしてください"
+            "value": "最後の行は END にしてね"
           }
         }
       }
@@ -3066,7 +3066,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "マイクが許可されていません"
+            "value": "マイクが許可されておらんよ"
           }
         }
       }
@@ -3076,7 +3076,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "マイクが許可されていません。%@ をオンにしてください"
+            "value": "マイクが許可されておらんよ。%@ をオンにしてね"
           }
         }
       }
@@ -3086,7 +3086,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "マイクが止まりました（電話や Siri のあと）。アプリを開くと戻ります"
+            "value": "マイクが止まったよ（電話や Siri のあと）。アプリを開くと戻るよ"
           }
         }
       }
@@ -3096,7 +3096,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "ペアリング JSON の形式が正しくありません"
+            "value": "ペアリング JSON の形式が正しくないよ"
           }
         }
       }
@@ -3106,7 +3106,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "ペアリングが解除されました"
+            "value": "ペアリングが解除されたよ"
           }
         }
       }
@@ -3116,7 +3116,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "ポインタが画面に出ていません。%@ をオンにしてから、もう一度押してください"
+            "value": "ポインタが画面に出ておらんよ。%@ をオンにしてから、もう一度押してね"
           }
         }
       }
@@ -3126,7 +3126,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "ポインタの動きを測れませんでした。画面に触れずに、もう一度押してください"
+            "value": "ポインタの動きを測れんかった。画面に触れずに、もう一度押してね"
           }
         }
       }
@@ -3136,7 +3136,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "受付は通りましたが、通話は始まりませんでした（%@）。"
+            "value": "受付は通ったけど、通話は始まらんかった（%@）。"
           }
         }
       }
@@ -3146,7 +3146,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "受付は通りましたが、通話は始まりませんでした。"
+            "value": "受付は通ったけど、通話は始まらんかった。"
           }
         }
       }
@@ -3156,7 +3156,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "受付は通りましたが、通話が始まるかは確かめられませんでした。"
+            "value": "受付は通ったけど、通話が始まるかは確かめられんかった。"
           }
         }
       }
@@ -3166,7 +3166,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "丸ボタン・キーボード・ライブアクティビティの設定が済みました。"
+            "value": "丸ボタン・キーボード・ライブアクティビティの設定が済んだよ。"
           }
         }
       }
@@ -3176,7 +3176,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "途中で画面が変わりました"
+            "value": "途中で画面が変わったよ"
           }
         }
       }
@@ -3186,7 +3186,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "操作しても画面が変わりませんでした"
+            "value": "操作しても画面が変わりんかった"
           }
         }
       }
@@ -3196,7 +3196,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "ポインタ合わせの途中で %@ から別の画面に移りました。もう一度押してください"
+            "value": "ポインタ合わせの途中で %@ から別の画面に移ったよ。もう一度押してね"
           }
         }
       }
@@ -3206,7 +3206,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ から別の画面に移ったので、クリックテストをやめました"
+            "value": "%@ から別の画面に移ったので、クリックテストをやめたよ"
           }
         }
       }
@@ -3226,7 +3226,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "接続先が応答しません（%lld）"
+            "value": "接続先が応答せんよ（%lld）"
           }
         }
       }
@@ -3236,7 +3236,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "共有のシートが閉じました。もう一度押してください"
+            "value": "共有のシートが閉じたよ。もう一度押してね"
           }
         }
       }
@@ -3246,7 +3246,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "共有のシートが出ませんでした。もう一度押してください"
+            "value": "共有のシートが出んかった。もう一度押してね"
           }
         }
       }
@@ -3256,7 +3256,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "認証の更新が必要です。上の「つながるか確かめる」を押し、つながってからもう一度お試しください。"
+            "value": "認証の更新が必要だよ。上の「つながるか確かめる」を押し、つながってからもう一度お試しね。"
           }
         }
       }
@@ -3266,7 +3266,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "小さい文字は、うまく動かない時の手がかりです。"
+            "value": "小さい文字は、うまく動かない時の手がかりだよ。"
           }
         }
       }
@@ -3276,7 +3276,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "トークン期限切れ。再ペアリングが必要です"
+            "value": "トークン期限切れ。再ペアリングが必要だよ"
           }
         }
       }
@@ -3286,7 +3286,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "待つ時間が過ぎたので、待機をやめました"
+            "value": "待つ時間が過ぎたので、待機をやめたよ"
           }
         }
       }
@@ -3296,7 +3296,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "次に %@ で、一覧のいちばん下にあるそのショートカットを選びます。AssistiveTouch のスイッチそのものには触れないでください。"
+            "value": "次に %@ で、一覧のいちばん下にあるそのショートカットを選ぶよ。AssistiveTouch のスイッチそのものには触らんでね。"
           }
         }
       }
@@ -3306,7 +3306,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "END の後に行があります"
+            "value": "END の後に行があるよ"
           }
         }
       }
@@ -3316,7 +3316,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "手順がありません"
+            "value": "手順がないよ"
           }
         }
       }
@@ -3326,7 +3326,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "考えています"
+            "value": "考え中だよ"
           }
         }
       }
@@ -3336,7 +3336,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "このボードのファームは対象外です"
+            "value": "このボードのファームは対象外だよ"
           }
         }
       }
@@ -3346,7 +3346,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "この命令に対象は付けられません"
+            "value": "この命令に対象は付けられんよ"
           }
         }
       }
@@ -3366,7 +3366,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "この iPhone ではアバターを出せません（ピクチャ・イン・ピクチャが使えません）"
+            "value": "この iPhone ではアバターを出せんよ（ピクチャ・イン・ピクチャが使えんよ）"
           }
         }
       }
@@ -3376,7 +3376,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "対応していない版です"
+            "value": "対応していない版だよ"
           }
         }
       }
@@ -3396,7 +3396,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "手順が多すぎます（16 まで）"
+            "value": "手順が多すぎるよ（16 まで）"
           }
         }
       }
@@ -3406,7 +3406,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "ひよちゃんに触れると話しかけられるよ🐥 準備がまだなら先に済ませるね"
+            "value": "顔に触れると話しかけられるよ🐥 準備がまだなら先に済ませるね"
           }
         }
       }
@@ -3426,7 +3426,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ をオンにします。"
+            "value": "%@ をオンにするよ。"
           }
         }
       }
@@ -3446,7 +3446,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "AssistiveTouch をオンにしてください。オンなのに出る時は、くわしく › クリックテストで確かめると消えます"
+            "value": "AssistiveTouch をオンにしてね。オンなのに出る時は、くわしく › クリックテストで確かめると消えるよ"
           }
         }
       }
@@ -3456,7 +3456,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bluetooth をオンにしてください"
+            "value": "Bluetooth をオンにしてね"
           }
         }
       }
@@ -3506,7 +3506,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "文字入力が許可されていません"
+            "value": "文字入力が許可されておらんよ"
           }
         }
       }
@@ -3516,7 +3516,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "使えない命令です"
+            "value": "使えない命令だよ"
           }
         }
       }
@@ -3556,7 +3556,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "「止める」を押すまで、解除や連携情報の取り込みはできません。"
+            "value": "「止める」を押すまで、解除や連携情報の取り込みはできんよ。"
           }
         }
       }
@@ -3566,7 +3566,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "「止める」を押すまで、解除はできません。"
+            "value": "「止める」を押すまで、解除はできんよ。"
           }
         }
       }
@@ -3576,7 +3576,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "iPhone は縦向きで使います"
+            "value": "iPhone は縦向きで使いるよ"
           }
         }
       }
@@ -3586,7 +3586,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "待機中"
+            "value": "待機中だよ"
           }
         }
       }
@@ -3626,7 +3626,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "ボードがつながるのを待っています。それまで Muse は何もできません"
+            "value": "ボードがつながるのを待っとるよ。それまで ひよちゃんは何もできんよ"
           }
         }
       }
@@ -3656,7 +3656,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "準備ができたら、最初の画面で「準備して待機する」を押してください。うまくいかない時は、くわしく › うまくいかない時 を見てください。"
+            "value": "準備ができたら、最初の画面で「準備して待つよ」を押してね。うまくいかない時は、くわしく › うまくいかない時 を見てね。"
           }
         }
       }
@@ -3666,7 +3666,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "話し終わると自動で送信します"
+            "value": "話し終わると自動で送信するよ"
           }
         }
       }
@@ -3676,7 +3676,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "話し終わると自動で送信します。もう一度押すと、すぐ送信します"
+            "value": "話し終わると自動で送信するよ。もう一度押すと、すぐ送信するよ"
           }
         }
       }
@@ -3686,7 +3686,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "準備が済んでボードがつながっている間、Muse はタップ・スワイプ・文字入力・アプリを開くことができます。「止める」を押すか、ボードの電源を切ると止まります。"
+            "value": "準備が済んでボードがつながっとる間、ひよちゃんはタップ・スワイプ・文字入力・アプリを開くことができるよ。「止める」を押すか、ボードの電源を切ると止まるよ。"
           }
         }
       }
@@ -3696,7 +3696,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "待機中は、Muse がこの iPhone の画面を見て操作できます。丸ボタンで止まるのは会話だけです。使い終わったら、%@ の「止める」を押してください。「Muse の指示を受ける」をオフにすると、待機中に自動でつなぎに行かなくなります。会話でつながれば、Muse は操作できます。"
+            "value": "待機中は、ひよちゃんがこの iPhone の画面を見て操作できるよ。丸ボタンで止まるのは会話だけだよ。使い終わったら、%@ の「止める」を押してね。「ひよちゃんの指示を受ける」をオフにすると、待機中に自動でつなぎに行かなくなるよ。会話でつながれば、ひよちゃんは操作できるよ。"
           }
         }
       }
@@ -3706,7 +3706,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "待機中は、Muse がこの iPhone の画面を見て操作できます。丸ボタンで止まるのは会話だけです。使い終わったら、%@ の「止める」を押してください。「Muse の指示を受ける」をオフにすると、待機中に自動でつなぎに行かなくなります。会話やアバターでつながれば、Muse は操作できます。"
+            "value": "待機中は、ひよちゃんがこの iPhone の画面を見て操作できるよ。丸ボタンで止まるのは会話だけだよ。使い終わったら、%@ の「止める」を押してね。「ひよちゃんの指示を受ける」をオフにすると、待機中に自動でつなぎに行かなくなるよ。会話やアバターでつながれば、ひよちゃんは操作できるよ。"
           }
         }
       }
@@ -3716,7 +3716,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "つないでいる間は、待機中だけ指示を取りに行きます。相手に返すのは「確認できた／できなかった／実行しなかった」の一語だけで、画面の内容は送りません。"
+            "value": "つないどる間は、待機中だけ指示を取りに行くよ。相手に返すのは「確認できた／できなかった／実行しなかった」の一語だけで、画面の内容は送らんよ。"
           }
         }
       }
@@ -3726,7 +3726,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "アバター表示中はマイクが開いたままです（画面上部のオレンジの点）。"
+            "value": "アバター表示中はマイクが開いたままだよ（画面上部のオレンジの点）。"
           }
         }
       }
@@ -3736,7 +3736,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "画面を共有している間、Muse の指示で操作するたびに、操作後の画面から読み取った文字を Muse に送ります。Muse が求めた時は画面の画像も送ります。送った画像は Muse の側に残ることがあります（最後の 1 枚は Muse の VM にファイルとしても置かれます）。動画は送りません。"
+            "value": "画面を共有しとる間、ひよちゃんの指示で操作するたびに、操作後の画面から読み取った文字を ひよちゃんに送るよ。ひよちゃんが求めた時は画面の画像も送るよ。送った画像は ひよちゃんの側に残ることがあるよ（最後の 1 枚は ひよちゃんの VM にファイルとしても置かれるよ）。動画は送らんよ。"
           }
         }
       }
@@ -3746,7 +3746,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "MuseDive のショートカットを AssistiveTouch の %@ に割り当てると、どのアプリからでも押すだけで話せます。MuseDive が設定するか、一度使うと ✓ が付きます。"
+            "value": "MuseDive のショートカットを AssistiveTouch の %@ に割り当てると、どのアプリからでも押すだけで話せるよ。MuseDive が設定するか、一度使うと ✓ が付くよ。"
           }
         }
       }
@@ -3756,7 +3756,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "アバターを出すと、どのアプリの上にも Muse の顔が浮かびます"
+            "value": "アバターを出すと、どのアプリの上にも ひよちゃんの顔が浮かびるよ"
           }
         }
       }
@@ -3766,7 +3766,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "ボードがつながり AssistiveTouch がオンなら、%@ が丸ボタンを作り、キーボードとライブアクティビティをオンにします。ショートカット App と設定 App を開いて、代わりにタップします。iPhone のロックを解除して縦向きにし、この画面に戻るまで画面に触れないでください。"
+            "value": "ボードがつながり AssistiveTouch がオンなら、%@ が丸ボタンを作り、キーボードとライブアクティビティをオンにするよ。ショートカット App と設定 App を開いて、代わりにタップするよ。iPhone のロックを解除して縦向きにし、この画面に戻るまで画面に触らんでね。"
           }
         }
       }
@@ -3776,7 +3776,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "この表示の設定（言語・文字の大きさなど）では、まだ自動で押せません"
+            "value": "この表示の設定（言語・文字の大きさなど）では、まだ自動で押せんよ"
           }
         }
       }
@@ -3786,7 +3786,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "操作中"
+            "value": "作業中だよ"
           }
         }
       }
@@ -3796,7 +3796,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "操作中です"
+            "value": "作業中だよ🐥"
           }
         }
       }
@@ -3816,7 +3816,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "あなた「%@」"
+            "value": "ぎょうざたん「%@」"
           }
         }
       }
@@ -3826,7 +3826,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "話しかけた声は Muse に送ります。この iPhone には残しません。"
+            "value": "話しかけた声は ひよちゃんに送るよ。この iPhone には残せんよ。"
           }
         }
       }
@@ -3836,7 +3836,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "話しかけた声は Muse に送ります。この iPhone には残しません。アバターを出している間はマイクが開いたままです（画面上部のオレンジの点）。"
+            "value": "話しかけた声は ひよちゃんに送るよ。この iPhone には残せんよ。アバターを出しとる間はマイクが開いたままだよ（画面上部のオレンジの点）。"
           }
         }
       }
@@ -3846,7 +3846,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "声を Muse に届け、操作がおわった時に一度だけ知らせます。声はこの iPhone に保存しません。丸ボタンで話すには %@ をオンにしてください。"
+            "value": "声を ひよちゃんに届け、操作がおわった時に一度だけ知らせるよ。声はこの iPhone に保存せんよ。丸ボタンで話すには %@ をオンにしてね。"
           }
         }
       }
@@ -3866,7 +3866,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "「やめる」で会話を終えます"
+            "value": "「やめる」で会話を終えるよ"
           }
         }
       }

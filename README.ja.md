@@ -1,5 +1,9 @@
 # MuseDive for iPhone
 
+[![App Storeから無料ダウンロード](https://img.shields.io/badge/App_Store-無料ダウンロード-0D96F6?style=for-the-badge&logo=apple&logoColor=white)](https://apps.apple.com/app/musedive/id6848588987)
+
+> **App Storeで無料公開中！** Xcodeでのビルド不要でiPhoneにそのままインストールできます：[App StoreでMuseDiveをダウンロード](https://apps.apple.com/app/musedive/id6848588987)
+
 [English](README.md) · [必要なもの](#必要なもの) · [クイックスタート](#クイックスタート) · [ファームウェア書き込み](https://notef-neighbor.github.io/musedive-iphone/) · [高速化の測定結果](docs/PERFORMANCE.md)
 
 声で頼むと、MuseがiPhoneの画面を見てアプリを開き、タップや文字入力を行います。初期設定にはMac、操作時には対応ESP32が必要です。

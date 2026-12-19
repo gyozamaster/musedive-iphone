@@ -2,6 +2,10 @@
 
 **Tell Muse what you want to do. Watch it open apps, tap, swipe and type on your iPhone.**
 
+[![Download on the App Store](https://img.shields.io/badge/App_Store-Download_Free-0D96F6?style=for-the-badge&logo=apple&logoColor=white)](https://apps.apple.com/app/musedive/id6848588987)
+
+> **Now live on the App Store (Free)!** Install directly on your iPhone — no Xcode build required: **[Download MuseDive on the App Store](https://apps.apple.com/app/musedive/id6848588987)**
+
 [Get started](#get-started) · [Troubleshooting](#troubleshooting) · [Flash an ESP32](https://notef-neighbor.github.io/musedive-iphone/) · [日本語ガイド](README.ja.md) · [Agent tools](docs/API-REFERENCE.md) · [Performance benchmarks](docs/PERFORMANCE.md)
 
 **[Windows test kit ZIP](https://github.com/notef-neighbor/musedive-iphone/releases/download/ios-v0.1-build7/MuseDive-Windows-test.zip)** · [Unsigned IPA](https://github.com/notef-neighbor/musedive-iphone/releases/download/ios-v0.1-build7/MuseDive-unsigned.ipa) · [SHA-256](https://github.com/notef-neighbor/musedive-iphone/releases/download/ios-v0.1-build7/MuseDive-unsigned.ipa.sha256) · [Windows installation (experimental)](docs/WINDOWS.md)

@@ -48,6 +48,12 @@ final class PhoneController {
         guard let session else { return fail("session unavailable") }
         session.screen.watchMotion(true)
         defer { session.screen.watchMotion(false) }
+        // Fork customization: action commands show the sagyou icon while they run and a
+        // kanryou flash after; pure observation (screen/capture/health) leaves the icon alone.
+        let isAction = ["phone.tap", "phone.type", "phone.key", "phone.swipe",
+                        "phone.home", "phone.back", "phone.open", "phone.run"].contains(command)
+        if isAction { HiyoIconSwitcher.commandBegan() }
+        defer { if isAction { HiyoIconSwitcher.commandEnded() } }
 
         topHidden = command.hasPrefix("phone.") && FinishNotifier.shared.bannerWait > 0
         var result = await SnapshotTrace.$record.withValue({ [weak self] snap in
@@ -118,7 +124,7 @@ final class PhoneController {
         let size = screenSize(session)
         return [
             "ok": true,
-            "payload": [
+            "payload": ([
                 "ready": session.prepared,
                 "hid_connected": session.link.hid,
                 "screen_sharing": session.screen.isSharing,
@@ -130,7 +136,7 @@ final class PhoneController {
                 "keyboard_bridge_error": session.keyboard.lastError ?? "",
                 "screen_width": Int(size.width.rounded()),
                 "screen_height": Int(size.height.rounded()),
-            ] as [String: Any],
+            ] as [String: Any]).merging(HiyoIconSwitcher.statusPayload) { _, new in new },
         ]
     }
 

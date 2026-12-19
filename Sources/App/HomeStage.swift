@@ -86,7 +86,10 @@ struct HomeStage: View {
             actions.talk()
         } label: {
             VStack(spacing: 0) {
-                FaceView(face: snapshot.face, size: side)
+                Image("HiyoWaiting").resizable().interpolation(.none).scaledToFit()
+                    .frame(width: side, height: side)
+                    .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
+                    .padding(.top, 16)
                 DisplayStrip(face: snapshot.face, expiry: snapshot.expiry)
                     .padding(.horizontal, 16).padding(.bottom, 16)
             }

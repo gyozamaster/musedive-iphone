@@ -5,10 +5,25 @@ import Foundation
 /// text; Muse may also call this gadget's commands while it works on the turn.
 enum MuseVoiceNote {
     static let rate = 16000
+    /// Dedicated side-chat session reused by all MuseDive voice turns so they stay out of Muse's main chat.
+    static let sideChatSessionId = "7a4d2c9e-5f1b-4e8a-9c3d-1b6e4a8f2011"
+
+    /// The `/chat/subscribe` body: targets `sessionId` when set, or the main chat when nil/empty.
+    static func subscribeBody(sessionId: String? = sideChatSessionId) -> Data {
+        guard let sessionId, !sessionId.isEmpty,
+              let encoded = try? JSONEncoder().encode(sessionId) else {
+            return Data("{}".utf8)
+        }
+        var body = Data(capacity: 16 + encoded.count)
+        body.append(contentsOf: #"{"session_id":"#.utf8)
+        body.append(encoded)
+        body.append(contentsOf: "}".utf8)
+        return body
+    }
 
     /// The `/chat/stream` body: the note as a 16 kHz mono WAV, base64 in a file item. `mcu-wearable` asks for the
-    /// short plain replies the SDK's voice gadgets get.
-    static func body(nodeId: String, pcm16k: [Int16]) -> Data {
+    /// short plain replies the SDK's voice gadgets get. When `sessionId` is set, the turn goes to that side chat.
+    static func body(nodeId: String, pcm16k: [Int16], sessionId: String? = sideChatSessionId) -> Data {
         var wav = Data(capacity: 44 + pcm16k.count * 2)
         func le32(_ v: UInt32) { withUnsafeBytes(of: v.littleEndian) { wav.append(contentsOf: $0) } }
         func le16(_ v: UInt16) { withUnsafeBytes(of: v.littleEndian) { wav.append(contentsOf: $0) } }
@@ -17,18 +32,29 @@ enum MuseVoiceNote {
         wav.append(contentsOf: Array("WAVEfmt ".utf8)); le32(16); le16(1); le16(1)
         le32(UInt32(rate)); le32(UInt32(rate * 2)); le16(2); le16(16)
         wav.append(contentsOf: Array("data".utf8)); le32(bytes)
-        pcm16k.withUnsafeBufferPointer { samples in
-            for s in samples { le16(UInt16(bitPattern: s)) }
+        #if _endian(little)
+        pcm16k.withUnsafeBytes { wav.append(contentsOf: $0) }
+        #else
+        for sample in pcm16k { le16(UInt16(bitPattern: sample)) }
+        #endif
+        // Only the node ID (and optional session ID) need JSON escaping. Base64 without line wraps is already JSON string-safe.
+        guard let node = try? JSONEncoder().encode(nodeId) else { return Data() }
+        let encodedSession: Data? = if let sessionId, !sessionId.isEmpty {
+            try? JSONEncoder().encode(sessionId)
+        } else {
+            nil
         }
-        let object: [String: Any] = [
-            "node_id": nodeId,
-            "message": "",
-            "output_modality": "text",
-            "device": "mcu-wearable",
-            "items": [["type": "file", "mime_type": "audio/wav", "filename": "voice_note.wav",
-                       "data_base64": wav.base64EncodedString()]],
-        ]
-        return (try? JSONSerialization.data(withJSONObject: object)) ?? Data()
+        var body = Data(capacity: node.count + (encodedSession?.count ?? 0) + 216 + 4 * ((wav.count + 2) / 3))
+        body.append(contentsOf: #"{"node_id":"#.utf8)
+        body.append(node)
+        if let encodedSession {
+            body.append(contentsOf: #","session_id":"#.utf8)
+            body.append(encodedSession)
+        }
+        body.append(contentsOf: #","message":"","output_modality":"text","device":"mcu-wearable","items":[{"type":"file","mime_type":"audio/wav","filename":"voice_note.wav","data_base64":""#.utf8)
+        body.append(wav.base64EncodedData())
+        body.append(contentsOf: #""}]}"#.utf8)
+        return body
     }
 }
 
@@ -48,6 +74,7 @@ struct MuseChatAck: Equatable, Sendable {
 /// One event row of the reply subscription (NDJSON), in the spellings the SDK accepts.
 struct MuseChatRow: Equatable, Sendable {
     var event = ""
+    var sessionId = ""
     var messageId = ""
     var replyTo = ""
     var text = ""
@@ -61,6 +88,7 @@ struct MuseChatRow: Equatable, Sendable {
         // The event's name sits beside the payload (as the SDK reads it); some rows carry it inside.
         row.event = (root["event"] as? String) ?? (root["event_name"] as? String)
             ?? (fields["event"] as? String) ?? (fields["event_name"] as? String) ?? ""
+        row.sessionId = (fields["session_id"] as? String) ?? (root["session_id"] as? String) ?? ""
         row.messageId = (fields["message_id"] as? String) ?? (fields["id"] as? String) ?? ""
         row.replyTo = (fields["reply_to_message_id"] as? String) ?? (fields["parent_message_id"] as? String) ?? ""
         row.text = (fields["display_text"] as? String) ?? (fields["content"] as? String) ?? (fields["text"] as? String) ?? ""
@@ -74,6 +102,7 @@ struct MuseChatRow: Equatable, Sendable {
 /// (`delta.message_start`, `delta.text_append`..., `delta.message_done`); rows that come before the acknowledgement
 /// wait for it. Each finished reply is handed out once.
 struct MuseChatTurn: Sendable {
+    let sessionId: String
     private(set) var ack: MuseChatAck?
     private(set) var heard = ""
     private(set) var replies: [String] = []
@@ -82,6 +111,10 @@ struct MuseChatTurn: Sendable {
     private var pieces: [String: (replyTo: String, text: String)] = [:]
     /// Rows kept while the acknowledgement is on its way; a busy conversation has more, and those are someone else's.
     static let earlyRows = 64
+
+    init(sessionId: String = "") {
+        self.sessionId = sessionId
+    }
 
     /// The replies that finished before the acknowledgement came.
     mutating func acknowledged(_ ack: MuseChatAck) -> [String] {
@@ -93,6 +126,9 @@ struct MuseChatTurn: Sendable {
 
     /// The reply's text when the row finishes one of this turn's replies.
     mutating func accept(_ row: MuseChatRow) -> String? {
+        if !sessionId.isEmpty, !row.sessionId.isEmpty, row.sessionId != sessionId {
+            return nil
+        }
         guard let ack else {
             early.append(row)
             if early.count > Self.earlyRows { early.removeFirst() }
@@ -139,6 +175,7 @@ struct VoiceEndDetector: Sendable {
 
     let rate: Int
     private(set) var heardSpeech = false
+    private(set) var level = 0.0
     private var quiet = 0.0
     private var total = 0.0
 
@@ -149,7 +186,7 @@ struct VoiceEndDetector: Sendable {
         guard !samples.isEmpty else { return false }
         let seconds = Double(samples.count) / Double(rate)
         total += seconds
-        let level = samples.reduce(0.0) { $0 + abs(Double($1)) } / Double(samples.count)
+        level = samples.reduce(0.0) { $0 + abs(Double($1)) } / Double(samples.count)
         if level >= Self.speechLevel {
             heardSpeech = true
             quiet = 0

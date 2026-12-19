@@ -88,6 +88,7 @@ final class VoiceRecorder {
     /// Records until the turn ends; the samples (empty when nothing was said), nil when the microphone would not run.
     func record(lead: Double = toneSeconds, onStart: () -> Void, onReady: @escaping @MainActor () -> Void) async -> [Int16]? {
         samples = []
+        samples.reserveCapacity(MuseVoiceNote.rate * 4)
         detector = VoiceEndDetector(rate: MuseVoiceNote.rate)
         guard ensureRunning() else { TalkAudio.release(); return nil }
         turns += 1
@@ -179,9 +180,9 @@ final class VoiceRecorder {
     private func take(_ chunk: [Int16]) {
         guard finished != nil, Date() >= listenFrom else { return }
         samples += chunk
-        let level = chunk.isEmpty ? 0 : chunk.reduce(0.0) { $0 + abs(Double($1)) } / Double(chunk.count) / 6000
-        onLevel?(min(1, level))
-        if detector.feed(chunk) { finish() }
+        let ended = detector.feed(chunk)
+        onLevel?(chunk.isEmpty ? 0 : min(1, detector.level / 6000))
+        if ended { finish() }
     }
 
     private func finish() {

@@ -131,15 +131,18 @@ final class ScreenFeed: ObservableObject {
                          includeImage: Bool = true, recognize: Bool = true,
                          onJPEG: (@Sendable (Data) -> Void)? = nil, timeout: Double = 3.0) async -> Snapshot? {
         guard isSharing, let sink else { return nil }
+        let timeline = PilotPerformance.timeline
+        let interval = timeline.beginInterval("Screen snapshot", id: timeline.makeSignpostID())
+        defer { timeline.endInterval("Screen snapshot", interval) }
         let result: Snapshot? = await withCheckedContinuation { cont in
             let box = OnceContinuation(cont)
             let options = FrameSink.Options(maxDimension: maxDimension, quality: quality, includeImage: includeImage,
                                             recognize: recognize, onJPEG: onJPEG)
-            sink.requestSnapshot(options) { snap in
+            sink.requestSnapshot(id: ObjectIdentifier(box), options: options) { snap in
                 box.resume(returning: snap)
             }
-            Task {
-                try? await Task.sleep(for: .milliseconds(Int(timeout * 1000)))
+            box.after(timeout) {
+                sink.expireSnapshot(ObjectIdentifier(box))
                 box.resume(returning: nil)
             }
         }
@@ -174,16 +177,15 @@ final class ScreenFeed: ObservableObject {
     }
 
     /// Fast grayscale grid capture (no OCR) for closed-loop pointer tracking after a mouse move.
-    func captureGrid(newerThan stamp: Double, timeout: Double = 0.7) async -> (grid: ProbeLogic.Grid, frameAt: Double)? {
+    func captureGrid(afterMove moved: Double, timeout: Double = 0.7) async -> (grid: ProbeLogic.Grid, frameAt: Double)? {
         guard isSharing, let sink else { return nil }
         return await withCheckedContinuation { cont in
             let box = OnceContinuation(cont)
-            sink.requestGrid(newerThan: stamp) { result in
+            sink.requestGrid(id: ObjectIdentifier(box), afterMove: moved) { result in
                 box.resume(returning: result)
             }
-            Task {
-                try? await Task.sleep(for: .milliseconds(Int(timeout * 1000)))
-                sink.requestGrid(newerThan: 0) { fallback in
+            box.after(timeout) {
+                sink.fallbackGrid(ObjectIdentifier(box)) { fallback in
                     box.resume(returning: fallback)
                 }
             }
@@ -195,11 +197,26 @@ private final class OnceContinuation<T: Sendable>: @unchecked Sendable {
     private let lock = NSLock()
     private var continuation: CheckedContinuation<T, Never>?
     init(_ continuation: CheckedContinuation<T, Never>) { self.continuation = continuation }
+    private var timer: Task<Void, Never>?
+
+    func after(_ timeout: Double, action: @escaping @Sendable () -> Void) {
+        lock.lock()
+        defer { lock.unlock() }
+        guard continuation != nil else { return }
+        timer = Task {
+            do { try await Task.sleep(for: .milliseconds(Int(timeout * 1000))) } catch { return }
+            if !Task.isCancelled { action() }
+        }
+    }
+
     func resume(returning value: T) {
         lock.lock()
         let c = continuation
         continuation = nil
+        let pending = timer
+        timer = nil
         lock.unlock()
+        pending?.cancel()
         c?.resume(returning: value)
     }
 }
@@ -249,11 +266,10 @@ extension ScreenFeed: PilotEyes {
         guard isSharing, let sink else { return nil }
         return await withCheckedContinuation { continuation in
             let box = OnceContinuation(continuation)
-            sink.requestAverage(of: rect, newerThan: stamp) { box.resume(returning: $0) }
-            Task {
-                try? await Task.sleep(for: .milliseconds(Int(timeout * 1000)))
+            sink.requestAverage(id: ObjectIdentifier(box), of: rect, newerThan: stamp) { box.resume(returning: $0) }
+            box.after(timeout) {
                 // A still screen sends no new frame: the frame held shows it as it is.
-                sink.requestHeldAverage(of: rect) { box.resume(returning: $0) }
+                sink.requestHeldAverage(id: ObjectIdentifier(box), of: rect) { box.resume(returning: $0) }
             }
         }
     }
@@ -267,6 +283,9 @@ final class ScreenStore: @unchecked Sendable {
     private var wanted = Set<String>()
     private var lines = [ReadLine]()
     private var linesRisky = [Bool]()
+    // Polling the same OCR frame should not refold every spelling or rebuild row geometry.
+    // Cache only the matched labels. Freshness is checked against each incoming frame.
+    private var matched: (hits: [TextBox], others: Int)?
     private var linesAt = 0.0
     private var linesGrid: ProbeLogic.Grid?
     private var newestFrameAt = 0.0
@@ -280,6 +299,7 @@ final class ScreenStore: @unchecked Sendable {
 
     func reset() {
         lock.lock(); defer { lock.unlock() }
+        matched = nil
         wanted = []; lines = []; linesRisky = []; linesAt = 0; linesGrid = nil; newestFrameAt = 0; colourRegion = nil; lastColour = nil
         motion = MotionTracker(); motionRound += 1
         readHeldFrame = nil; seedMotion = nil
@@ -322,6 +342,7 @@ final class ScreenStore: @unchecked Sendable {
 
     func want(_ labels: Set<String>) {
         lock.lock()
+        if wanted != labels { matched = nil }
         wanted = labels
         if labels.isEmpty { lines = []; linesRisky = []; linesAt = 0; linesGrid = nil }
         let stale = !labels.isEmpty && linesAt < newestFrameAt || (!labels.isEmpty && linesAt == 0)
@@ -350,6 +371,7 @@ final class ScreenStore: @unchecked Sendable {
         let risky = ScreenText.risky(found)
         lock.lock(); defer { lock.unlock() }
         guard !wanted.isEmpty, stamp >= linesAt else { return }
+        matched = nil
         lines = found; linesRisky = risky; linesAt = stamp; linesGrid = grid
     }
 
@@ -390,12 +412,15 @@ final class ScreenStore: @unchecked Sendable {
     func reading() -> ScreenReading? {
         lock.lock(); defer { lock.unlock() }
         guard linesAt > 0 else { return nil }
-        // Short labels are often the reader's second or third guess; a guess counts when it spells an asked-for label.
-        let chosen = zip(lines, linesRisky).map { line, risky in
-            TextBox(line.spellings.first { ScreenText.label(for: ScreenText.fold($0), among: wanted) != nil } ?? line.spellings[0],
-                    line.rect, risky: risky)
+        if matched == nil {
+            // Short labels are often the reader's second or third guess; a guess counts when it spells an asked-for label.
+            let chosen = zip(lines, linesRisky).map { line, risky in
+                TextBox(line.spellings.first { ScreenText.label(for: ScreenText.fold($0), among: wanted) != nil } ?? line.spellings[0],
+                        line.rect, risky: risky)
+            }
+            matched = ScreenText.hits(in: chosen, wanted: wanted)
         }
-        let found = ScreenText.hits(in: chosen, wanted: wanted)
+        guard let found = matched else { return nil }
         return ScreenReading(frameAt: linesAt, isNewest: linesAt >= newestFrameAt, hits: found.hits,
                              others: found.others, grid: linesGrid)
     }
@@ -420,6 +445,11 @@ private final class PickerBridge: NSObject, SCContentSharingPickerObserver, SCSt
 
 private final class FrameSink: NSObject, SCStreamOutput, @unchecked Sendable {
     let queue = DispatchQueue(label: "AdvPilot.screen", qos: .userInitiated)
+    // Each cache belongs to one serial queue and dies with this capture session.
+    private let encoder = DispatchQueue(label: "AdvPilot.jpeg", qos: .userInitiated)
+    private let jpegContext = CIContext(options: [.cacheIntermediates: false])
+    private var encoded = FrameCache<(dimension: CGFloat, quality: CGFloat, bytes: Data)>()
+    private var motionGrid = FrameCache<ProbeLogic.Grid>()
     private let reader = DispatchQueue(label: "AdvPilot.reader", qos: .userInitiated)
     private let store: ScreenStore
     private let colourContext = CIContext(options: [.cacheIntermediates: false])
@@ -430,7 +460,7 @@ private final class FrameSink: NSObject, SCStreamOutput, @unchecked Sendable {
     // No colour management: the average is taken of the values as captured, which is what the switch thresholds in
     // SwitchState were set against.
     private let averageContext = CIContext(options: [.cacheIntermediates: false, .workingColorSpace: NSNull()])
-    private var pendingAverages = [(rect: CGRect, after: Double, done: @Sendable (ScreenColour?) -> Void)]()
+    private var pendingAverages = [(id: ObjectIdentifier, rect: CGRect, after: Double, done: @Sendable (ScreenColour?) -> Void)]()
     private var motionWaiting: (pixels: CVPixelBuffer, stamp: Double)?
     private var motionBusy = false
     private var swatch = [UInt8](repeating: 0, count: 24 * 24 * 4)
@@ -443,8 +473,8 @@ private final class FrameSink: NSObject, SCStreamOutput, @unchecked Sendable {
         let includeImage, recognize: Bool
         let onJPEG: (@Sendable (Data) -> Void)?
     }
-    private var pendingSnapshots = [(options: Options, done: @Sendable (ScreenFeed.Snapshot?) -> Void)]()
-    private var pendingGrids = [(after: Double, done: @Sendable ((grid: ProbeLogic.Grid, frameAt: Double)?) -> Void)]()
+    private var pendingSnapshots = [(id: ObjectIdentifier, options: Options, done: @Sendable (ScreenFeed.Snapshot?) -> Void)]()
+    private var pendingGrids = [(id: ObjectIdentifier, after: Double, done: @Sendable ((grid: ProbeLogic.Grid, frameAt: Double)?) -> Void)]()
 
     init(_ store: ScreenStore) {
         self.store = store
@@ -465,14 +495,27 @@ private final class FrameSink: NSObject, SCStreamOutput, @unchecked Sendable {
         }
     }
 
-    func requestSnapshot(_ options: Options,
+    func requestSnapshot(id: ObjectIdentifier, options: Options,
                          done: @escaping @Sendable (ScreenFeed.Snapshot?) -> Void) {
         queue.async { [self] in
             if let held {
                 deliverSnapshot(held, options: options, done: done)
             } else {
-                pendingSnapshots.append((options, done))
+                pendingSnapshots.append((id, options, done))
             }
+        }
+    }
+
+    // Expire requests on the capture queue so a later frame never starts obsolete work.
+    func expireSnapshot(_ id: ObjectIdentifier) {
+        queue.async { [self] in pendingSnapshots.removeAll { $0.id == id } }
+    }
+
+    func fallbackGrid(_ id: ObjectIdentifier, done: @escaping @Sendable ((grid: ProbeLogic.Grid, frameAt: Double)?) -> Void) {
+        queue.async { [self] in
+            pendingGrids.removeAll { $0.id == id }
+            guard let held else { return done(nil) }
+            deliverGrid(held, done: done)
         }
     }
 
@@ -483,24 +526,37 @@ private final class FrameSink: NSObject, SCStreamOutput, @unchecked Sendable {
         }
     }
 
-    func requestGrid(newerThan stamp: Double, done: @escaping @Sendable ((grid: ProbeLogic.Grid, frameAt: Double)?) -> Void) {
+    func requestGrid(id: ObjectIdentifier, afterMove moved: Double, done: @escaping @Sendable ((grid: ProbeLogic.Grid, frameAt: Double)?) -> Void) {
+        let stamp = moved + 0.06
         queue.async { [self] in
             if let held, held.stamp > stamp {
                 deliverGrid(held, done: done)
             } else {
-                pendingGrids.append((stamp, done))
+                pendingGrids.append((id, stamp, done))
+                // A short move may produce only one frame in the first 60 ms. ScreenCaptureKit
+                // then stays silent. Accept it only after the normal probe quiet period, and
+                // only if this request is still pending and the frame postdates the ACK.
+                queue.asyncAfter(deadline: .now() + 0.18) { [weak self] in
+                    guard let self, let index = self.pendingGrids.firstIndex(where: { $0.id == id && $0.after == stamp }),
+                          let latest = self.held,
+                          ActionSettle.probe(action: moved, latest: latest.stamp, now: HostClock.seconds) == .settled
+                    else { return }
+                    let request = self.pendingGrids.remove(at: index)
+                    self.deliverGrid(latest, done: request.done)
+                }
             }
         }
     }
 
-    func requestAverage(of rect: CGRect, newerThan stamp: Double, done: @escaping @Sendable (ScreenColour?) -> Void) {
+    func requestAverage(id: ObjectIdentifier, of rect: CGRect, newerThan stamp: Double, done: @escaping @Sendable (ScreenColour?) -> Void) {
         queue.async { [self] in
-            if let held, held.stamp > stamp { deliverAverage(held.pixels, rect, done) } else { pendingAverages.append((rect, stamp, done)) }
+            if let held, held.stamp > stamp { deliverAverage(held.pixels, rect, done) } else { pendingAverages.append((id, rect, stamp, done)) }
         }
     }
 
-    func requestHeldAverage(of rect: CGRect, done: @escaping @Sendable (ScreenColour?) -> Void) {
+    func requestHeldAverage(id: ObjectIdentifier, of rect: CGRect, done: @escaping @Sendable (ScreenColour?) -> Void) {
         queue.async { [self] in
+            pendingAverages.removeAll { $0.id == id }
             guard let held else { return done(nil) }
             deliverAverage(held.pixels, rect, done)
         }
@@ -544,8 +600,9 @@ private final class FrameSink: NSObject, SCStreamOutput, @unchecked Sendable {
     private func deliverGrid(_ frame: (pixels: CVPixelBuffer, stamp: Double),
                              done: @escaping @Sendable ((grid: ProbeLogic.Grid, frameAt: Double)?) -> Void) {
         let handover = Handover(frame.pixels), stamp = frame.stamp
-        reader.async { [self] in
-            let g = cache.value(at: stamp)?.grid ?? handover.take().flatMap { self.grid($0) }
+        motionQueue.async { [self] in
+            let g = motionGrid.value(at: stamp) ?? handover.take().flatMap { grid($0, context: motionContext) }
+            if let g { motionGrid.store(g, at: stamp) }
             done(g.map { ($0, stamp) })
         }
     }
@@ -553,60 +610,93 @@ private final class FrameSink: NSObject, SCStreamOutput, @unchecked Sendable {
     private func deliverSnapshot(_ frame: (pixels: CVPixelBuffer, stamp: Double),
                                  options: Options,
                                  done: @escaping @Sendable (ScreenFeed.Snapshot?) -> Void) {
-        let handover = Handover(frame.pixels), stamp = frame.stamp
-        reader.async { [self] in
-            let cached = options.recognize ? cache.value(at: stamp) : nil
-            if let cached, !options.includeImage {
-                let items = cached.lines.map { ScreenFeed.TextItem(text: $0.spellings[0], rect: $0.rect) }
-                done(ScreenFeed.Snapshot(jpeg: Data(), pixelSize: cached.size, texts: items, grid: cached.grid,
-                                         frameAt: stamp, jpegSeconds: nil, ocrSeconds: 0, ocrCached: true))
-                return
+        let stamp = frame.stamp
+        let size = CGSize(width: CVPixelBufferGetWidth(frame.pixels), height: CVPixelBufferGetHeight(frame.pixels))
+        let text = Handover(frame.pixels)
+        guard options.includeImage else {
+            recognize(text, stamp, size, options.recognize, done)
+            return
+        }
+        // Both branches use the same sample. Each relinquishes its own reference before running Vision or uploading.
+        let image = Handover(frame.pixels)
+        let needsText = options.recognize
+        if !needsText { _ = text.take() }
+        Task.detached(priority: .userInitiated) { [self] in
+            async let jpeg = self.compress(image, stamp, options)
+            let result: ScreenFeed.Snapshot? = await withCheckedContinuation { continuation in
+                recognize(text, stamp, size, needsText) { continuation.resume(returning: $0) }
             }
-            guard let copy: (CGImage, ProbeLogic.Grid?) = handover.take().flatMap({ pixels in
-                let image = CIImage(cvPixelBuffer: pixels)
-                return gridContext.createCGImage(image, from: image.extent).map { ($0, options.recognize ? (cached?.grid ?? grid(pixels)) : nil) }
-            }) else {
-                done(nil)
-                return
-            }
-            let (picture, g) = copy
-            let began = HostClock.seconds
-            let jpeg = options.includeImage ? Self.encodeJPEG(picture, maxDimension: options.maxDimension,
-                                                               quality: options.quality, maxBytes: 135_000) : Data()
-            let jpegSeconds = options.includeImage ? HostClock.seconds - began : nil
-            if !jpeg.isEmpty { options.onJPEG?(jpeg) }
-            let reading = HostClock.seconds
-            let lines = options.recognize ? (cached?.lines ?? read(picture)) : []
-            let ocrSeconds = options.recognize ? HostClock.seconds - reading : nil
-            let items = lines.map { ScreenFeed.TextItem(text: $0.spellings[0], rect: $0.rect) }
-            let size = CGSize(width: picture.width, height: picture.height)
-            if options.recognize && cached == nil { cache.store((lines, g, size), at: stamp) }
-            done(ScreenFeed.Snapshot(jpeg: jpeg, pixelSize: size, texts: items, grid: g, frameAt: stamp,
-                                     jpegSeconds: jpegSeconds, ocrSeconds: ocrSeconds, ocrCached: cached != nil))
+            let (bytes, elapsed) = await jpeg
+            guard let result, !bytes.isEmpty else { return done(nil) }
+            done(ScreenFeed.Snapshot(jpeg: bytes, pixelSize: result.pixelSize, texts: result.texts, grid: result.grid,
+                                     frameAt: stamp, jpegSeconds: elapsed, ocrSeconds: result.ocrSeconds, ocrCached: result.ocrCached))
         }
     }
 
-    private static func encodeJPEG(_ cgImage: CGImage, maxDimension: CGFloat, quality: CGFloat, maxBytes: Int) -> Data {
-        let w = CGFloat(cgImage.width), h = CGFloat(cgImage.height)
+    private func recognize(_ source: Handover, _ stamp: Double, _ size: CGSize, _ enabled: Bool,
+                           _ done: @escaping @Sendable (ScreenFeed.Snapshot?) -> Void) {
+        guard enabled else {
+            done(ScreenFeed.Snapshot(jpeg: Data(), pixelSize: size, texts: [], grid: nil, frameAt: stamp,
+                                     jpegSeconds: nil, ocrSeconds: nil, ocrCached: false))
+            return
+        }
+        reader.async { [self] in
+            let cached = cache.value(at: stamp)
+            let start = HostClock.seconds
+            if cached == nil {
+                let copy = source.take().flatMap { pixels in
+                    let image = CIImage(cvPixelBuffer: pixels)
+                    return gridContext.createCGImage(image, from: image.extent).map { ($0, grid(pixels)) }
+                }
+                guard let (picture, grid) = copy else { return done(nil) }
+                cache.store((read(picture), grid, size), at: stamp)
+            }
+            guard let entry = cache.value(at: stamp) else { return done(nil) }
+            let elapsed = cached == nil ? HostClock.seconds - start : 0
+            let items = entry.lines.map { ScreenFeed.TextItem(text: $0.spellings[0], rect: $0.rect) }
+            done(ScreenFeed.Snapshot(jpeg: Data(), pixelSize: entry.size, texts: items, grid: entry.grid,
+                                     frameAt: stamp, jpegSeconds: nil, ocrSeconds: elapsed, ocrCached: cached != nil))
+        }
+    }
+
+    private func compress(_ source: Handover, _ stamp: Double, _ options: Options) async -> (Data, Double) {
+        await withCheckedContinuation { continuation in
+            encoder.async { [self] in
+                let start = HostClock.seconds
+                let bytes: Data
+                if let hit = encoded.value(at: stamp), hit.dimension == options.maxDimension, hit.quality == options.quality {
+                    _ = source.take()
+                    bytes = hit.bytes
+                } else {
+                    bytes = source.take().map { encodeJPEG($0, options) } ?? Data()
+                    if !bytes.isEmpty { encoded.store((options.maxDimension, options.quality, bytes), at: stamp) }
+                }
+                let elapsed = HostClock.seconds - start
+                if !bytes.isEmpty { options.onJPEG?(bytes) }
+                continuation.resume(returning: (bytes, elapsed))
+            }
+        }
+    }
+
+    // Scale lazily in Core Image. The encoder only materializes the model-sized image.
+    private func encodeJPEG(_ pixels: CVPixelBuffer, _ options: Options) -> Data {
+        let image = CIImage(cvPixelBuffer: pixels)
+        let w = image.extent.width, h = image.extent.height
         guard w > 0, h > 0 else { return Data() }
-        var dim = max(240, min(maxDimension, max(w, h)))
-        var q = max(0.3, min(0.85, quality))
+        var dim = max(240, min(options.maxDimension, max(w, h)))
+        var q = max(0.3, min(0.85, options.quality))
         for _ in 0..<5 {
             let scale = min(1, dim / max(w, h))
-            let target = CGSize(width: max(2, floor(w * scale)), height: max(2, floor(h * scale)))
-            let format = UIGraphicsImageRendererFormat()
-            format.scale = 1
-            format.opaque = true
-            let rendered = UIGraphicsImageRenderer(size: target, format: format).image { _ in
-                UIImage(cgImage: cgImage).draw(in: CGRect(origin: .zero, size: target))
-            }
-            if let data = rendered.jpegData(compressionQuality: q) {
-                if data.count <= maxBytes || dim <= 320 { return data }
-            }
+            let width = max(2, floor(w * scale)), height = max(2, floor(h * scale))
+            let small = image.transformed(by: CGAffineTransform(scaleX: width / w, y: height / h))
+                .cropped(to: CGRect(x: 0, y: 0, width: width, height: height))
+            if let bytes = jpegContext.jpegRepresentation(of: small, colorSpace: CGColorSpace(name: CGColorSpace.sRGB)!,
+                    options: [kCGImageDestinationLossyCompressionQuality as CIImageRepresentationOption: q]),
+               bytes.count <= 135_000 || dim <= 320 { return bytes }
             q = max(0.35, q - 0.12)
             dim = max(320, dim * 0.8)
         }
-        return UIImage(cgImage: cgImage).jpegData(compressionQuality: 0.4) ?? Data()
+        return Data()
     }
 
     /// One frame is read at a time and always the newest: when a burst of frames ends, the last one is the one that gets read.
@@ -641,7 +731,10 @@ private final class FrameSink: NSObject, SCStreamOutput, @unchecked Sendable {
         motionWaiting = nil; motionBusy = true
         let handover = Handover(job.pixels), stamp = job.stamp
         motionQueue.async { [self] in
-            if let grid = handover.take().flatMap({ grid($0, context: motionContext) }) { store.compared(grid, at: stamp) }
+            if let grid = motionGrid.value(at: stamp) ?? handover.take().flatMap({ grid($0, context: motionContext) }) {
+                motionGrid.store(grid, at: stamp)
+                store.compared(grid, at: stamp)
+            }
             queue.async { [self] in motionBusy = false; compareNewest() }
         }
     }

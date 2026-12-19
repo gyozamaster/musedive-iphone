@@ -56,12 +56,7 @@ enum PointerMath {
         let endWindow = Window(around: expectedEnd, radius: radius, columns: columns, rows: rows)
         // Cells outside the windows are dropped before blobs are grown, so that motion elsewhere on the screen can
         // neither be picked nor merge with the pointer.
-        let watched = (0..<cells).map { cell -> Bool in
-            guard abs(Int(before.gray[cell]) - Int(after.gray[cell])) >= changedGrayLevels else { return false }
-            let centre = CGPoint(x: Double(cell % columns) + 0.5, y: Double(cell / columns) + 0.5)
-            return startWindow.contains(centre) || endWindow.contains(centre)
-        }
-        var candidates = blobs(of: watched, columns: columns, rows: rows).filter(\.isPointerSized)
+        var candidates = changes(before, after, windows: [startWindow, endWindow]).filter(\.isPointerSized)
         guard let nearStart = nearest(candidates, to: startWindow.centre) else { return nil }
         let start = candidates.remove(at: nearStart)
         guard let nearEnd = nearest(candidates, to: endWindow.centre) else { return nil }
@@ -84,11 +79,7 @@ enum PointerMath {
         guard columns > 0, rows > 0, !overflows, after.width == columns, after.height == rows,
               before.gray.count == cells, after.gray.count == cells else { return nil }
         let window = Window(around: spot, radius: radius, columns: columns, rows: rows)
-        let watched = (0..<cells).map { cell -> Bool in
-            abs(Int(before.gray[cell]) - Int(after.gray[cell])) >= changedGrayLevels
-                && window.contains(CGPoint(x: Double(cell % columns) + 0.5, y: Double(cell / columns) + 0.5))
-        }
-        return blobs(of: watched, columns: columns, rows: rows).map(\.cells).max() ?? 0
+        return changes(before, after, windows: [window]).lazy.map(\.cells).max() ?? 0
     }
 }
 
@@ -179,6 +170,17 @@ private extension PointerMath {
         func contains(_ spot: CGPoint) -> Bool {
             abs(spot.x - centre.x) <= half.width && abs(spot.y - centre.y) <= half.height
         }
+
+        // Test the axes separately using the original cell-centre predicate, including boundary ties.
+        func spans(columns: Int, rows: Int) -> (x: Range<Int>, y: Range<Int>) {
+            func span(_ count: Int, _ centre: CGFloat, _ half: CGFloat) -> Range<Int> {
+                let indices = 0..<count
+                guard let first = indices.first(where: { abs(Double($0) + 0.5 - centre) <= half }),
+                      let last = indices.last(where: { abs(Double($0) + 0.5 - centre) <= half }) else { return 0..<0 }
+                return first..<(last + 1)
+            }
+            return (span(columns, centre.x, half.width), span(rows, centre.y, half.height))
+        }
     }
 
     struct Blob {
@@ -201,10 +203,26 @@ private extension PointerMath {
     }
 
     /// 8-connected groups of watched cells, in row order of their first cell so that equal frames give equal picks.
-    static func blobs(of watched: [Bool], columns: Int, rows: Int) -> [Blob] {
-        var open = watched
+    static func changes(_ before: ProbeLogic.Grid, _ after: ProbeLogic.Grid, windows: [Window]) -> [Blob] {
+        let columns = before.width, rows = before.height
+        let spans = windows.map { $0.spans(columns: columns, rows: rows) }.sorted { $0.x.lowerBound < $1.x.lowerBound }
+        var open = [Bool](repeating: false, count: before.gray.count)
+        var seeds: [Int] = []
+        // Merge overlapping windows per row. Never bridge separate windows through unrelated motion.
+        for y in 0..<rows {
+            var visited = 0
+            for span in spans where span.y.contains(y) && span.x.upperBound > visited {
+                let offset = y * columns
+                for i in (offset + max(visited, span.x.lowerBound))..<(offset + span.x.upperBound)
+                    where abs(Int(before.gray[i]) - Int(after.gray[i])) >= changedGrayLevels {
+                    open[i] = true
+                    seeds.append(i)
+                }
+                visited = span.x.upperBound
+            }
+        }
         var found: [Blob] = []
-        for seed in open.indices where open[seed] {
+        for seed in seeds where open[seed] {
             open[seed] = false
             var blob = Blob(x: seed % columns, y: seed / columns), frontier = [seed]
             while let cell = frontier.popLast() {

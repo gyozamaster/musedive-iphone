@@ -34,8 +34,8 @@ final class PlanExecutor {
         var tapGap = 0.2
         /// Share of the screen height the Home stroke covers. Shorter strokes open the App Switcher instead.
         var homeStroke = 0.86
-        /// Speed per report of the Home stroke, gentlest first, with how much further a unit travels than at speed 9.
-        var homeSpeeds: [(speed: Int, gain: Double)] = [(20, 1.25), (40, 2.2)]
+        /// Try the short, fast Home stroke first. Keep the slower stroke for devices with different acceleration.
+        var homeSpeeds: [(speed: Int, gain: Double)] = [(40, 2.2), (20, 1.25)]
         /// Units pushed down at the bottom edge before the Home stroke, so that it starts on the home bar.
         var edgePush = 90
         /// The back swipe: units to the right from the left edge, and its speed. A 40-speed stroke was too abrupt to register.
@@ -147,6 +147,11 @@ final class PlanExecutor {
         return RunReport(outcome: .verified, reason: .ok, failedStep: nil, steps: done)
     }
 
+    // These rows identify a loaded Settings list, never a tap target.
+    private static let settingsNames: Set<String> = ["settings", "設定"]
+    private static let batteryNames: Set<String> = ["battery", "バッテリー"]
+    private static let networkRows: Set<String> = ["wi-fi", "bluetooth", "cellular", "mobile service", "モバイル通信", "機内モード", "airplane mode"]
+
     private static func labels(of plan: PilotPlan) -> Set<String> {
         var all = Set<String>()
         for step in plan.steps {
@@ -155,6 +160,9 @@ final class PlanExecutor {
             case .tap(let labels), .see(let labels): all.formUnion(labels.map(ScreenText.fold))
             default: break
             }
+        }
+        if !all.isDisjoint(with: settingsNames), !all.isDisjoint(with: batteryNames) {
+            all.formUnion(networkRows)
         }
         return all
     }
@@ -347,7 +355,23 @@ final class PlanExecutor {
     /// expects may be a few steps back; the last screen reached that way is searched from its top to its bottom.
     private func find(_ labels: [String]) async throws -> Found {
         let wanted = Set(labels.map(ScreenText.fold))
-        let shown = try await comesToShow(within: tuning.loadTime, lead: 0) { $0.hits.contains { wanted.contains($0.text) } }
+        let battery = !wanted.isEmpty && wanted.isSubset(of: Self.batteryNames)
+            && !opened.isDisjoint(with: Self.settingsNames)
+        let previousList = baseline
+        let shown = try await comesToShow(within: tuning.loadTime, lead: 0) { reading in
+            if reading.hits.contains(where: { wanted.contains($0.text) }) { return true }
+            // If the list is already loaded, a below-fold row needs scrolling, not a loading delay.
+            guard battery,
+                  reading.hits.contains(where: { Self.settingsNames.contains($0.text) && $0.rect.midY < 0.24 })
+            else { return false }
+            let rows = reading.hits.filter { $0.rect.midY > 0.16 && Self.networkRows.contains($0.text) }
+            guard Set(rows.map(\.text)).count >= 2 else { return false }
+            // A pulsing pointer can keep the newest sample ahead of OCR. In that case require
+            // two distinct matching frames, using the same stability check as ScreenFeed.
+            if reading.isNewest { return true }
+            guard let previousList, previousList.frameAt < reading.frameAt else { return false }
+            return previousList.agrees(with: reading)
+        }
         let first: ScreenReading
         if let shown { first = shown } else { first = try await look() }
         if let found = try target(labels, on: first) { return found }

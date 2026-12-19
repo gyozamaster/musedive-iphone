@@ -27,6 +27,9 @@ final class PhoneController {
             guard let session else { return fail("session unavailable") }
             return healthPayload(session)
         }
+        let timeline = PilotPerformance.timeline
+        let interval = timeline.beginInterval("Phone command", id: timeline.makeSignpostID())
+        defer { timeline.endInterval("Phone command", interval) }
         let entered = HostClock.seconds
         let start = arrived ?? entered
         let acquired = await gate.enter(reservation ?? gate.reserve())
@@ -137,6 +140,9 @@ final class PhoneController {
     /// Falls back to calibrated dead-reckoning if an animated screen prevents isolating the pointer.
     func movePointer(to goal: CGPoint, session: PilotSession, cal: PointerCalibration) async throws -> Bool {
         let size = cal.screen
+        let timeline = PilotPerformance.timeline
+        let interval = timeline.beginInterval("Pointer tracking", id: timeline.makeSignpostID())
+        defer { timeline.endInterval("Pointer tracking", interval) }
         let probeUnits = 45
         let slack = CGSize(width: 10, height: 10)
         let pointerWindow = CGSize(width: 0.14, height: 0.08)
@@ -154,7 +160,7 @@ final class PhoneController {
             let beforeWait = session.clock.now - start
             try await session.link.send("move \(step) 0 \(PointerCalibration.speed)")
             let moved = session.clock.now
-            let after = await session.screen.captureGrid(newerThan: moved + 0.06, timeout: 0.5)
+            let after = await session.screen.captureGrid(afterMove: moved, timeout: 0.5)
             timing.grids.append((beforeWait, session.clock.now - moved))
             let landing = CGPoint(x: expected.x + Double(step) * cal.gainX, y: expected.y)
             guard let a = before, let b = after?.grid,

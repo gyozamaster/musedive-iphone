@@ -8,13 +8,17 @@ extension PlanExecutor {
         let first = try await look()
         if ScreenRules.isHomeScreen(first.hits) { trace?("home: already there"); return first }
         let size = calibration.screen
-        for stroke in tuning.homeSpeeds {
+        for (index, stroke) in tuning.homeSpeeds.enumerated() {
             try await park(at: CGPoint(x: size.width / 2, y: size.height))
             try await command("move 0 \(tuning.edgePush) \(PointerCalibration.speed)")
+            // Allow AssistiveTouch to reach the bottom edge before pressing the button.
+            await clock.sleep(0.12)
             let units = Int(tuning.homeStroke * size.height / (calibration.gainY * stroke.gain))
             try await command("flick 0 \(-units) \(stroke.speed)")
             try await rest()
-            let home = try await comesToShow(within: 3.5, lead: 0.5) { ScreenRules.isHomeScreen($0.hits) }
+            // Retry a missed stroke promptly. Keep the full transition budget on the last attempt.
+            let budget = index + 1 < tuning.homeSpeeds.count ? 1.0 : 3.5
+            let home = try await comesToShow(within: budget, lead: 0.5) { ScreenRules.isHomeScreen($0.hits) }
             trace?("home: stroke \(units)@\(stroke.speed) reached=\(home != nil)")
             if let home { return home }
         }

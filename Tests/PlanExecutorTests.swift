@@ -500,6 +500,16 @@ await scenario("Settings reopens on About: back, back, tap") {
     expectEqual(phone.settings.path, ["Settings", "Battery"], "page")
 }
 
+await scenario("Battery below the fold on a loaded Settings list") {
+    let phone = SimPhone()
+    phone.settings.pages["Settings"]?.rows.swapAt(5, 14)
+    let run = await carryOut(batteryPlan, on: phone)
+    expectVerified(run)
+    expectSafe(run)
+    expectEqual(run.clicked, ["Battery"], "only the intended row")
+    expect((phone.settings.scrolled["Settings"] ?? 0) > 0, "scroll before tapping")
+}
+
 await scenario("a label below the fold") {
     for label in ["Notifications", "Screen Time"] {
         let phone = SimPhone()
@@ -606,6 +616,9 @@ await scenario("the Home stroke falls short once") {
     expectVerified(run)
     expectSafe(run)
     expectEqual(run.gestures, ["app switcher", "home"], "strokes")
+    let speeds = phone.sent.filter { $0.command.hasPrefix("flick 0 -") }
+        .prefix(2).compactMap { $0.command.split(separator: " ").last.flatMap { Int($0) } }
+    expectEqual(speeds, [40, 20], "fast Home stroke first, then slower fallback")
 }
 
 await scenario("an app slow to appear after Return") {

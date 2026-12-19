@@ -499,8 +499,15 @@ final class ActiveNoiseSession {
     private var registerId = ""
     private var controlDecoder = MuseControlDecoder()
     private var pingTask: Task<Void, Never>?
-    var httpWaiters = [Int64: CheckedContinuation<(Int32, Data), Never>]()
-    var httpBuffers = [Int64: (status: Int32, data: Data)]()
+    private final class Response {
+        let waiter: CheckedContinuation<(Int32, Data), Never>
+        var status: Int32 = 0
+        var data = Data()
+        var timer: Task<Void, Never>?
+
+        init(_ waiter: CheckedContinuation<(Int32, Data), Never>) { self.waiter = waiter }
+    }
+    private var responses = [Int64: Response]()
     /// Streams read as they arrive (a reply subscription), by stream id.
     var streamHandlers = [Int64: (MuseServiceFrame) -> Void]()
 
@@ -523,9 +530,7 @@ final class ActiveNoiseSession {
         pingTask = nil
         ws?.cancel(with: .normalClosure, reason: nil)
         ws = nil
-        for (_, cont) in httpWaiters { cont.resume(returning: (0, Data())) }
-        httpWaiters.removeAll()
-        httpBuffers.removeAll()
+        for id in Array(responses.keys) { finishResponse(id, failed: true) }
         streamHandlers.removeAll()
     }
 
@@ -655,7 +660,7 @@ final class ActiveNoiseSession {
     func uploadFile(path: String, data: Data, filename: String, mimeType: String) async -> Bool {
         guard let ws, let transport else { return false }
         let boundary = "advpilot-\(UUID().uuidString.replacingOccurrences(of: "-", with: ""))"
-        var body = Data()
+        var body = Data(capacity: data.count + 1024)
         func addField(_ name: String, _ value: String) {
             body.append(Data("--\(boundary)\r\nContent-Disposition: form-data; name=\"\(name)\"\r\n\r\n\(value)\r\n".utf8))
         }
@@ -669,25 +674,41 @@ final class ActiveNoiseSession {
         let headers = [MuseHeader(key: "content-type", value: "multipart/form-data; boundary=\(boundary)")]
         do {
             let sent = try transport.encryptHttpRequest(method: "POST", path: "/fs/upload", body: body, service: .daemon, headers: headers)
-            let sid = sent.streamId
-            let result: (Int32, Data) = await withCheckedContinuation { cont in
-                httpWaiters[sid] = cont
-                httpBuffers[sid] = (0, Data())
-                Task { @MainActor [weak self] in
-                    for f in sent.frames {
-                        try? await ws.send(.data(f))
-                    }
-                    try? await Task.sleep(for: .seconds(8))
-                    if let pending = self?.httpWaiters.removeValue(forKey: sid) {
-                        self?.httpBuffers.removeValue(forKey: sid)
-                        pending.resume(returning: (0, Data()))
-                    }
-                }
-            }
+            let result = await exchange(sent, over: ws, timeout: 8)
             return (200..<300).contains(result.0)
         } catch {
             return false
         }
+    }
+
+    // Register before sending. A reply can arrive while the last send is still suspended.
+    // Keep the timer separate so it never holds the encrypted payload while awaiting the ACK.
+    func exchange(_ request: (streamId: Int64, frames: [Data]), over socket: URLSessionWebSocketTask,
+                  timeout: Double) async -> (Int32, Data) {
+        let id = request.streamId
+        return await withCheckedContinuation { waiter in
+            let response = Response(waiter)
+            responses[id] = response
+            Task { @MainActor [weak self] in
+                do {
+                    for frame in request.frames { try await socket.send(.data(frame)) }
+                } catch {
+                    self?.finishResponse(id, failed: true)
+                    return
+                }
+                guard self?.responses[id] === response else { return }
+                response.timer = Task { @MainActor [weak self] in
+                    do { try await Task.sleep(for: .seconds(timeout)) } catch { return }
+                    self?.finishResponse(id, failed: true)
+                }
+            }
+        }
+    }
+
+    private func finishResponse(_ id: Int64, failed: Bool = false) {
+        guard let response = responses.removeValue(forKey: id) else { return }
+        response.timer?.cancel()
+        response.waiter.resume(returning: failed ? (0, Data()) : (response.status, response.data))
     }
 
     private func handleAuxiliaryFrame(_ frame: MuseServiceFrame) {
@@ -696,30 +717,17 @@ final class ActiveNoiseSession {
             handler(frame)
             return
         }
-        guard httpWaiters[sid] != nil else { return }
+        guard let response = responses[sid] else { return }
         switch frame.payload {
         case .response(let resp):
-            var entry = httpBuffers[sid] ?? (0, Data())
-            entry.status = resp.status
-            entry.data.append(resp.body)
-            if resp.endBody {
-                httpBuffers.removeValue(forKey: sid)
-                httpWaiters.removeValue(forKey: sid)?.resume(returning: entry)
-            } else {
-                httpBuffers[sid] = entry
-            }
+            response.status = resp.status
+            response.data.append(resp.body)
+            if resp.endBody { finishResponse(sid) }
         case .bodyChunk(let chunk):
-            var entry = httpBuffers[sid] ?? (0, Data())
-            entry.data.append(chunk.data)
-            if chunk.endBody {
-                httpBuffers.removeValue(forKey: sid)
-                httpWaiters.removeValue(forKey: sid)?.resume(returning: entry)
-            } else {
-                httpBuffers[sid] = entry
-            }
+            response.data.append(chunk.data)
+            if chunk.endBody { finishResponse(sid) }
         case .reset:
-            httpBuffers.removeValue(forKey: sid)
-            httpWaiters.removeValue(forKey: sid)?.resume(returning: (0, Data()))
+            finishResponse(sid, failed: true)
         case .request, nil:
             break
         }

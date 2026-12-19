@@ -6,6 +6,8 @@ let pcm: [Int16] = [0, 1000, -1000, 32767, -32768, 7]
 let body = MuseVoiceNote.body(nodeId: "gadget-000000", pcm16k: pcm)
 let json = try! JSONSerialization.jsonObject(with: body) as! [String: Any]
 expectEqual(json["node_id"] as? String, "gadget-000000", "the note names the gadget")
+expectEqual(json["session_id"] as? String, MuseVoiceNote.sideChatSessionId, "voice turns default to the reusable side chat")
+expect(UUID(uuidString: MuseVoiceNote.sideChatSessionId) != nil, "side-chat session_id must be a valid UUID for Muse /chat/subscribe")
 expectEqual(json["message"] as? String, "", "a voice note carries no typed text")
 expectEqual(json["output_modality"] as? String, "text")
 expectEqual(json["device"] as? String, "mcu-wearable", "spoken turns ask for short plain replies, as the SDK's gadgets do")
@@ -31,6 +33,13 @@ expectEqual(Int16(bitPattern: le16(wav, 44 + 6)), 32767, "samples are little-end
 expectEqual(Int16(bitPattern: le16(wav, 44 + 8)), -32768)
 expect(MuseVoiceNote.body(nodeId: "a\"b\\c", pcm16k: []).count > 0, "a node id with quotes still makes valid JSON")
 expect((try? JSONSerialization.jsonObject(with: MuseVoiceNote.body(nodeId: "a\"b\\c", pcm16k: []))) != nil)
+let mainBody = MuseVoiceNote.body(nodeId: "gadget-000000", pcm16k: [], sessionId: nil)
+let mainJson = try! JSONSerialization.jsonObject(with: mainBody) as! [String: Any]
+expect(mainJson["session_id"] == nil, "nil sessionId targets the main chat")
+let subJson = try! JSONSerialization.jsonObject(with: MuseVoiceNote.subscribeBody()) as! [String: Any]
+expectEqual(subJson["session_id"] as? String, MuseVoiceNote.sideChatSessionId, "subscribe targets the same side chat")
+let mainSubJson = try! JSONSerialization.jsonObject(with: MuseVoiceNote.subscribeBody(sessionId: nil)) as! [String: Any]
+expect(mainSubJson["session_id"] == nil, "nil subscribe targets the main chat")
 
 // MARK: The acknowledgement of the note
 
@@ -94,6 +103,14 @@ _ = quick.accept(row(#"{"type":"event","payload":{"event":"delta.message_start",
 _ = quick.accept(row(#"{"type":"event","payload":{"event":"delta.text_append","message_id":"q1","text":"はい。"}}"#)!)
 _ = quick.accept(row(#"{"type":"event","payload":{"event":"delta.message_done","message_id":"q1"}}"#)!)
 expectEqual(quick.acknowledged(MuseChatAck(noteId: "n1", parentId: "")), ["はい。"], "a reply quicker than the acknowledgement is still said")
+
+// Side-chat session filtering.
+var sideTurn = MuseChatTurn(sessionId: MuseVoiceNote.sideChatSessionId)
+_ = sideTurn.acknowledged(MuseChatAck(noteId: "s1", parentId: ""))
+expectEqual(sideTurn.accept(row(#"{"type":"event","payload":{"event":"message.assistant","session_id":"00000000-0000-4000-8000-000000000000","message_id":"o1","reply_to_message_id":"s1","display_text":"別のサイドチャット"}}"#)!), nil,
+            "events from a different side chat are ignored")
+expectEqual(sideTurn.accept(row("{\"type\":\"event\",\"payload\":{\"event\":\"message.assistant\",\"session_id\":\"\(MuseVoiceNote.sideChatSessionId)\",\"message_id\":\"o2\",\"reply_to_message_id\":\"s1\",\"display_text\":\"了解です。\"}}")!), "了解です。",
+            "events from the same side chat are accepted")
 
 // MARK: End of speech
 
